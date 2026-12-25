@@ -25,5 +25,5 @@ Disallow: /
 User-Agent: meta-externalagent
 Disallow: /
 
-Host: https://www.colormural.cl
-Sitemap: https://www.colormural.cl/sitemap.xml
+Host: https://colormural.cl
+Sitemap: https://colormural.cl/sitemap.xml

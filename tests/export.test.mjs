@@ -7,7 +7,7 @@ import sharp from 'sharp';
 
 const read = (path) => readFileSync(join('out', path), 'utf8');
 const home = read('index.html');
-const site = 'https://www.colormural.cl';
+const site = 'https://colormural.cl';
 const pages = readdirSync('out', { recursive: true }).filter((name) =>
   name.endsWith('.html')
 );
@@ -19,7 +19,7 @@ test('canonical and sitemap URLs match static pages, including service pages', (
   assert.ok(urls.size >= 3);
   assert.match(
     read('robots.txt'),
-    /Sitemap: https:\/\/www\.colormural\.cl\/sitemap\.xml/
+    /Sitemap: https:\/\/colormural\.cl\/sitemap\.xml/
   );
   assert.match(read('robots.txt'), /User-Agent: GPTBot\s+Disallow: \//);
   const expected = new Set();

@@ -1,6 +1,6 @@
 # Color Mural
 
-[Color Mural](https://www.colormural.cl/) is a Spanish-language portfolio for a mural studio in Santiago, Chile. Astro builds the site as static HTML. Native CSS and small TypeScript modules handle navigation, filters, the lightbox, video playback and contact actions.
+[Color Mural](https://colormural.cl/) is a Spanish-language portfolio for a mural studio in Santiago, Chile. Astro builds the site as static HTML. Native CSS and small TypeScript modules handle navigation, filters, the lightbox, video playback and contact actions.
 
 ## Local development
 
@@ -36,6 +36,6 @@ For the browser tests, run `npm run test:e2e` after building. Playwright starts 
 
 Keep the existing domain and Pages project. Use `npm run build` and publish **`out/`**. The output directory is set in `astro.config.mjs` to match the previous static export. The build uses Node and Sharp, with no server runtime or image service required at the edge. If the Pages project pins a Node version, match `.nvmrc`. Keep optional platform packages enabled for Sharp and the Astro compiler.
 
-Only fingerprinted assets under `/_astro/` get immutable caching via `public/_headers`. The canonical origin is `https://www.colormural.cl`. Keep that value in sync with `public/robots.txt` when changing domains.
+Only fingerprinted assets under `/_astro/` get immutable caching via `public/_headers`. The canonical origin is `https://colormural.cl`. Keep that value in sync with `public/robots.txt` when changing domains.
 
 The npm overrides are restricted to SVGO 4.1.0 to use patched CSS selector dependencies. Recheck the overrides when upgrading Astro or SVGO.
