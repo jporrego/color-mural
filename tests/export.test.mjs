@@ -143,15 +143,19 @@ test('gallery, contact channels and conversions survive static rendering', () =>
   assert.doesNotMatch(home, /<video\b[^>]*autoplay/);
 });
 
-test('videos expose metadata before media and only the hero drops audio', () => {
-  for (const name of ['hero', 'colormural_light4', 'mural_light']) {
-    const bytes = readFileSync(join('out', 'videos', name + '.mp4'));
+test('only two silent fast-start clips are published and the landscape clip is shared', () => {
+  const clips = readdirSync(join('out', 'videos')).sort();
+  assert.deepEqual(clips, ['hero.mp4', 'portrait.mp4']);
+  assert.equal(home.match(/(?:data-)?src="\/videos\/hero\.mp4"/g)?.length, 2);
+  assert.match(home, /src="\/videos\/portrait\.mp4"/);
+  for (const name of clips) {
+    const bytes = readFileSync(join('out', 'videos', name));
     const metadata = bytes.indexOf('moov');
     const media = bytes.indexOf('mdat');
     assert.ok(metadata > 0 && metadata < media, name);
     const header = bytes.subarray(metadata, media);
     assert.ok(header.includes('vide'), name);
-    assert.equal(header.includes('soun'), name !== 'hero', name);
+    assert.equal(header.includes('soun'), false, name);
   }
 });
 

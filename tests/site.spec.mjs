@@ -203,10 +203,8 @@ test('desktop video can be paused, mobile skips it, and gallery videos wait for 
   await expect(background).toHaveJSProperty('paused', true);
   expect(media.length).toBeGreaterThan(0);
   expect(media.every((url) => url.endsWith('/videos/hero.mp4'))).toBeTruthy();
-  await expect(page.locator('.wide video')).toHaveAttribute(
-    'src',
-    '/videos/colormural_light4.mp4'
-  );
+  const wide = page.locator('.wide video');
+  await expect(wide).toHaveAttribute('src', '/videos/hero.mp4');
   const clip = page.locator('.feature video');
   await clip.evaluate((el) =>
     el.scrollIntoView({ block: 'center', behavior: 'instant' })
@@ -219,6 +217,16 @@ test('desktop video can be paused, mobile skips it, and gallery videos wait for 
     .locator('footer')
     .evaluate((el) => el.scrollIntoView({ behavior: 'instant' }));
   await expect(clip).toHaveJSProperty('paused', true);
+  await wide.evaluate((el) =>
+    el.scrollIntoView({ block: 'center', behavior: 'instant' })
+  );
+  await expect(wide).toHaveJSProperty('paused', false);
+  await expect
+    .poll(() => wide.evaluate((el) => el.videoWidth))
+    .toBeGreaterThan(0);
+  expect(await wide.evaluate((el) => el.currentSrc)).toBe(
+    await background.evaluate((el) => el.currentSrc)
+  );
 });
 
 test('static content, service routes and full images work without JavaScript', async ({

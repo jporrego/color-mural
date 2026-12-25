@@ -30,7 +30,12 @@ For the browser tests, run `npm run test:e2e` after building. Playwright starts 
 - `src/content.config.ts` validates entries. `Photo.astro` generates AVIF and WebP candidates up to the source width or 1920px. The lightbox reuses them. Do not commit generated variants.
 - Edit `src/data/services.ts` to change service cards and their detail pages. The sitemap and service metadata use the same data. Keep service slugs stable and supply photos at least 1200px wide for social previews.
 - Update contact details and navigation in `src/data/studio.ts`. Analytics bootstrap code lives in `Analytics.astro`, with contact and outbound events in `src/scripts/tracking.ts`. Google and Meta queue events immediately and download asynchronously at low priority. Cloudflare injects its own analytics at the edge. Check the Pages and zone settings before adding a beacon.
-- The two original SVG logos remain available in `public/images/`. Astro generates smaller lossless WebP versions at build time. The two gallery videos keep their original audio. The muted desktop background uses `public/videos/hero.mp4`, a fast-start copy with identical video frames. If the landscape clip changes, regenerate the background with `ffmpeg -i public/videos/colormural_light4.mp4 -map 0:v:0 -c:v copy -an -movflags +faststart public/videos/hero.mp4`. Unpublished artwork and alternate videos are kept in `source-assets/`, outside the web root.
+- The two original SVG logos remain available in `public/images/`. Astro generates smaller lossless WebP versions at build time. The desktop background and landscape gallery player share `public/videos/hero.mp4`. The portrait player uses `public/videos/portrait.mp4`. Both are silent fast-start files. Keep originals with audio in `source-assets/videos/`, outside the web root. To regenerate the published clips without re-encoding the frames, use the following commands.
+
+```sh
+ffmpeg -i source-assets/videos/colormural_light4.mp4 -map 0:v:0 -c:v copy -an -movflags +faststart public/videos/hero.mp4
+ffmpeg -i source-assets/videos/mural_light.mp4 -map 0:v:0 -c:v copy -an -movflags +faststart public/videos/portrait.mp4
+```
 
 ## Cloudflare Pages
 
