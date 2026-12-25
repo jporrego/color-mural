@@ -15,7 +15,7 @@ test.beforeEach(async ({ context, baseURL }) => {
   );
 });
 
-test('each landing page starts both async tags at default priority and queues one page view', async ({
+test('each landing page starts both low priority tags and queues one page view', async ({
   page,
 }) => {
   for (const path of [
@@ -37,8 +37,8 @@ test('each landing page starts both async tags at default priority and queues on
       meta: window.fbq.queue.map((entry) => [entry[0], entry[1]]),
     }));
     expect(state.tags).toEqual([
-      [true, null],
-      [true, null],
+      [true, 'low'],
+      [true, 'low'],
     ]);
     expect(state.google).toEqual(['G-DPRRN2C238', 'AW-1009360898']);
     expect(state.meta).toEqual([
