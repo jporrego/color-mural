@@ -15,6 +15,76 @@ test.beforeEach(async ({ context, baseURL }) => {
   );
 });
 
+test('each landing page starts both low priority tags and queues one page view', async ({
+  page,
+}) => {
+  for (const path of [
+    '/',
+    '/servicios/murales-corporativos/',
+    '/servicios/murales-residenciales/',
+  ]) {
+    await page.goto(path);
+    const state = await page.evaluate(() => ({
+      tags: Array.from(
+        document.querySelectorAll(
+          'script[src*="googletagmanager.com/gtag/js"], script[src*="connect.facebook.net/en_US/fbevents.js"]'
+        ),
+        (el) => [el.async, el.getAttribute('fetchpriority')]
+      ),
+      google: window.dataLayer
+        .filter((entry) => entry[0] === 'config')
+        .map((entry) => entry[1]),
+      meta: window.fbq.queue.map((entry) => [entry[0], entry[1]]),
+    }));
+    expect(state.tags).toEqual([
+      [true, 'low'],
+      [true, 'low'],
+    ]);
+    expect(state.google).toEqual(['G-DPRRN2C238', 'AW-1009360898']);
+    expect(state.meta).toEqual([
+      ['init', '728156629371054'],
+      ['track', 'PageView'],
+    ]);
+  }
+});
+
+test('mobile service images account for gutters at 1.75x density', async ({
+  browser,
+  baseURL,
+}) => {
+  const context = await browser.newContext({
+    baseURL,
+    viewport: { width: 412, height: 823 },
+    deviceScaleFactor: 1.75,
+  });
+  try {
+    await context.route('**/*', (route) =>
+      route
+        .request()
+        .url()
+        .startsWith(baseURL + '/')
+        ? route.continue()
+        : route.abort()
+    );
+    const page = await context.newPage();
+    for (const slug of ['murales-corporativos', 'murales-residenciales']) {
+      await page.goto('/servicios/' + slug + '/');
+      const width = await page
+        .locator('article picture img')
+        .evaluate(async (img) => {
+          await img.decode();
+          const bitmap = await createImageBitmap(img);
+          const pixels = bitmap.width;
+          bitmap.close();
+          return pixels;
+        });
+      expect(width).toBe(640);
+    }
+  } finally {
+    await context.close();
+  }
+});
+
 test('mobile navigation, filtered gallery, dialog focus and arrow keys', async ({
   page,
 }) => {
@@ -131,9 +201,12 @@ test('desktop video can be paused, mobile skips it, and gallery videos wait for 
   await expect(background).toHaveJSProperty('paused', false);
   await page.getByRole('button', { name: 'Pausar video de fondo' }).click();
   await expect(background).toHaveJSProperty('paused', true);
-  expect(
-    media.every((url) => url.endsWith('colormural_light4.mp4'))
-  ).toBeTruthy();
+  expect(media.length).toBeGreaterThan(0);
+  expect(media.every((url) => url.endsWith('/videos/hero.mp4'))).toBeTruthy();
+  await expect(page.locator('.wide video')).toHaveAttribute(
+    'src',
+    '/videos/colormural_light4.mp4'
+  );
   const clip = page.locator('.feature video');
   await clip.evaluate((el) =>
     el.scrollIntoView({ block: 'center', behavior: 'instant' })

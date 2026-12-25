@@ -8,12 +8,13 @@ import wall from '../assets/portfolio/5.webp';
   <div class="background cover">
     <Photo
       src={wall}
-      sizes="100vw"
+      sizes="(min-width: 48rem) max(100vw, 142svh), 100vw"
+      widths={[400, 640, 960, 1280, 1440, 1920]}
       alt="Mural floral de Color Mural en Santiago de Chile"
       priority
     />
     <video
-      data-src="/videos/colormural_light4.mp4"
+      data-src="/videos/hero.mp4"
       muted
       playsinline
       loop

@@ -27,7 +27,7 @@ const { service } = Astro.props;
       <Photo
         src={service.photo}
         alt={service.alt}
-        sizes="(min-width:1152px) 528px, (min-width:800px) 48vw, 100vw"
+        sizes="(min-width: 72rem) 512px, (min-width: 50rem) calc(50vw - 4rem), (min-width: 48rem) calc(100vw - 5rem), calc(100vw - 3rem)"
         widths={[400, 640, 960, 1280]}
         priority
       />

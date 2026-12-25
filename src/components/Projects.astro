@@ -53,7 +53,8 @@ const tiles = await Promise.all(
             <Photo
               src={photo}
               alt={alt}
-              sizes="(max-width: 639px) calc(50vw - 28px), (min-width: 1920px) 603px, calc(33.33vw - 28px)"
+              sizes="(min-width: 120rem) 603px, (min-width: 48rem) calc((100vw - 7rem) / 3), (min-width: 40rem) calc((100vw - 4rem) / 3), calc(50vw - 1.75rem)"
+              widths={[240, 400, 432, 640, 960, 1280, 1920]}
             />
           </a>
         </>
