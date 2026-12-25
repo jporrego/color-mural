@@ -143,6 +143,18 @@ test('gallery, contact channels and conversions survive static rendering', () =>
   assert.doesNotMatch(home, /<video\b[^>]*autoplay/);
 });
 
+test('videos expose metadata before media and only the hero drops audio', () => {
+  for (const name of ['hero', 'colormural_light4', 'mural_light']) {
+    const bytes = readFileSync(join('out', 'videos', name + '.mp4'));
+    const metadata = bytes.indexOf('moov');
+    const media = bytes.indexOf('mdat');
+    assert.ok(metadata > 0 && metadata < media, name);
+    const header = bytes.subarray(metadata, media);
+    assert.ok(header.includes('vide'), name);
+    assert.equal(header.includes('soun'), name !== 'hero', name);
+  }
+});
+
 test('first-party homepage scripts stay below 20 KiB gzipped', () => {
   let bytes = 0;
   for (const [, attrs, body] of home.matchAll(
