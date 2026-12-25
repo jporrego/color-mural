@@ -1,5 +1,5 @@
 ---
-/* Queue events immediately. Let images and fonts take priority over tag downloads. */
+/* The bootstrap queues clicks while the vendor scripts load asynchronously. */
 ---
 
 <script is:inline>
@@ -29,13 +29,11 @@
 <script
   is:inline
   async
-  fetchpriority="low"
   src="https://www.googletagmanager.com/gtag/js?id=G-DPRRN2C238"
 ></script>
 <script
   is:inline
   async
-  fetchpriority="low"
   src="https://connect.facebook.net/en_US/fbevents.js"
 ></script>
 <noscript>
