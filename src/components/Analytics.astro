@@ -1,0 +1,82 @@
+---
+/* The bootstrap queues clicks while the vendor scripts load asynchronously. */
+---
+
+<script is:inline>
+  window.dataLayer = window.dataLayer || [];
+  function gtag() {
+    window.dataLayer.push(arguments);
+  }
+  gtag('js', new Date());
+  gtag('config', 'G-DPRRN2C238');
+  gtag('config', 'AW-1009360898');
+
+  if (!window.fbq) {
+    const pixel = function () {
+      if (pixel.callMethod) pixel.callMethod.apply(pixel, arguments);
+      else pixel.queue.push(arguments);
+    };
+    window.fbq = window._fbq = Object.assign(pixel, {
+      queue: [],
+      push: pixel,
+      loaded: true,
+      version: '2.0',
+    });
+  }
+  fbq('init', '728156629371054');
+  fbq('track', 'PageView');
+</script>
+<script
+  is:inline
+  async
+  src="https://www.googletagmanager.com/gtag/js?id=G-DPRRN2C238"
+></script>
+<script
+  is:inline
+  async
+  src="https://connect.facebook.net/en_US/fbevents.js"
+></script>
+<noscript>
+  <img
+    hidden
+    width="1"
+    height="1"
+    alt=""
+    src="https://www.facebook.com/tr?id=728156629371054&ev=PageView&noscript=1"
+  />
+</noscript>
+<script>
+  import { trackContact, trackOutbound } from '../scripts/tracking';
+
+  document
+    .querySelectorAll<HTMLAnchorElement>('a[data-location]')
+    .forEach((link) => {
+      link.addEventListener('click', (event) => {
+        const location = link.dataset.location;
+        if (
+          location !== 'navbar' &&
+          location !== 'footer' &&
+          location !== 'contact_section' &&
+          location !== 'floating_button'
+        )
+          return;
+        if (link.hostname === 'www.instagram.com') {
+          trackOutbound('instagram', location);
+        } else if (link.hostname === 'wa.me') {
+          trackContact('whatsapp', location);
+        } else if (link.protocol === 'mailto:' || link.protocol === 'tel:') {
+          const navigate =
+            !event.ctrlKey &&
+            !event.metaKey &&
+            !event.shiftKey &&
+            !event.altKey;
+          if (navigate) event.preventDefault();
+          trackContact(
+            link.protocol === 'mailto:' ? 'email' : 'phone',
+            location,
+            navigate ? link.href : undefined
+          );
+        }
+      });
+    });
+</script>

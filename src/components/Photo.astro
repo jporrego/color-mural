@@ -1,0 +1,35 @@
+---
+import { Picture } from 'astro:assets';
+
+interface Props {
+  src: ImageMetadata;
+  alt: string;
+  sizes: string;
+  widths?: number[];
+  priority?: boolean;
+}
+
+const {
+  src,
+  alt,
+  sizes,
+  widths: requested = [240, 400, 640, 960, 1280, 1920],
+  priority = false,
+} = Astro.props;
+const width = Math.min(src.width, Math.max(...requested));
+// Avoid encoding nearly identical crops (e.g. a 961px source and a 960px variant).
+const widths = [...requested.filter((size) => size < width * 0.95), width];
+---
+
+<Picture
+  {src}
+  {alt}
+  {width}
+  {widths}
+  {sizes}
+  formats={['avif']}
+  fallbackFormat="webp"
+  loading={priority ? 'eager' : 'lazy'}
+  fetchpriority={priority ? 'high' : 'auto'}
+  decoding="async"
+/>

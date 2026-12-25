@@ -1,0 +1,86 @@
+---
+import Photo from './Photo.astro';
+import team from '../assets/about.webp';
+---
+
+<section id="sobre">
+  <div class="wrap narrow">
+    <div>
+      <p class="eyebrow">/ Sobre nosotros</p>
+      <h2>
+        Nuestra <span class="accent">esencia</span>
+      </h2>
+      <p>
+        <strong>Color Mural</strong> es el estudio profesional de{' '}
+        <strong>Benjamín Contador</strong>, especializado en crear arte a gran
+        escala que transforma muros comunes en hitos urbanos. Ofrecemos
+        soluciones de muralismo en Chile para empresas, oficinas y proyectos
+        residenciales en Santiago y regiones.
+      </p>
+      <p>
+        Creemos en el poder del color y la narrativa visual para plasmar tu
+        marca, comunicar propósito y reforzar la cultura organizacional. Si
+        buscas contratar un muralista o un pintor profesional para tu proyecto,
+        te guiamos de forma colaborativa desde el concepto inicial hasta la
+        instalación final.
+      </p>
+    </div>
+    <div class="team cover">
+      <Photo
+        src={team}
+        alt="Equipo de Color Mural frente a un mural de copihues rojos"
+        widths={[320, 512, 800]}
+        sizes="(min-width:1152px) 504px, (min-width:768px) calc(50vw - 72px), calc(100vw - 48px)"
+      />
+    </div>
+  </div>
+</section>
+<style>
+  section {
+    padding-block: 8rem;
+    background:
+      radial-gradient(
+        circle at 50% 1000px,
+        transparent 999px,
+        #ffffff12 1000px,
+        transparent 1001px
+      ),
+      radial-gradient(
+        circle at 0 1250px,
+        transparent 999px,
+        #ffffff12 1000px,
+        transparent 1001px
+      );
+  }
+  .wrap {
+    display: grid;
+    align-items: center;
+    gap: 4rem;
+  }
+  h2 {
+    margin-bottom: 2rem;
+  }
+  p:not(.eyebrow) {
+    font-size: 1.125rem;
+    line-height: 1.625;
+    color: #ffffffda;
+    margin-top: 1.5rem;
+  }
+  .team {
+    aspect-ratio: 4/3;
+    height: auto;
+    border-radius: 0.5rem;
+    overflow: hidden;
+  }
+  .team :global(img) {
+    transition: transform 0.5s;
+  }
+  .team:hover :global(img) {
+    transform: scale(1.05) rotate(1deg);
+  }
+  @media (min-width: 48rem) {
+    .wrap {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+</style>

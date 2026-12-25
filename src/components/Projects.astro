@@ -1,0 +1,173 @@
+---
+import { getCollection } from 'astro:content';
+import { getImage } from 'astro:assets';
+import Photo from './Photo.astro';
+import Icon from './Icon.astro';
+import GalleryVideo from './GalleryVideo.astro';
+import Lightbox from './Lightbox.astro';
+
+const projects = (await getCollection('projects')).sort(
+  (a, b) => a.data.order - b.data.order
+);
+const tiles = await Promise.all(
+  projects.map(async ({ data }) => {
+    const full = await getImage({
+      src: data.photo,
+      width: Math.min(data.photo.width, 1920),
+      format: 'webp',
+    });
+    return { ...data, href: full.src };
+  })
+);
+---
+
+<section id="proyectos">
+  <div class="wrap">
+    <p class="eyebrow">/ Proyectos</p>
+    <h2>
+      Trabajos <span class="accent">destacados</span>{' '}
+      <Icon name="arrow" size={32} />
+    </h2>
+    <p class="description">
+      Explora murales realizados en Santiago, regiones y a nivel internacional.
+      Presentamos proyectos corporativos para oficinas y retail, arte decorativo
+      para hogares y fachadas.
+    </p>
+    <div class="filters" role="group" aria-label="Filtrar proyectos" hidden>
+      {['Todos', 'Interiores', 'Exteriores'].map((category, i) => (
+        <button type="button" data-filter={category} aria-pressed={i === 0}>
+          {category}
+        </button>
+      ))}
+    </div>
+    <p class="sr-only" role="status"></p>
+    <div class="grid">
+      {tiles.map(({ photo, href, alt, category }, index) => (
+        <>
+          {index === 6 && (
+            <div class="feature" data-video>
+              <GalleryVideo portrait />
+            </div>
+          )}
+          <a class="tile cover" href={href} data-category={category}>
+            <Photo
+              src={photo}
+              alt={alt}
+              sizes="(max-width: 639px) calc(50vw - 28px), (min-width: 1920px) 603px, calc(33.33vw - 28px)"
+            />
+          </a>
+        </>
+      ))}
+    </div>
+    <div class="wide" data-video>
+      <GalleryVideo />
+    </div>
+    <Lightbox />
+  </div>
+</section>
+<script src="../scripts/gallery.ts"></script>
+<style>
+  section {
+    padding-block: 5rem;
+    background:
+      radial-gradient(circle at top right, #2343ff33, transparent 21rem),
+      radial-gradient(ellipse 50% 15% at center, #2343ff2e, transparent);
+  }
+  h2 :global(svg) {
+    display: inline-block;
+    vertical-align: middle;
+  }
+  .description {
+    margin: 1.5rem 0 2rem;
+    max-width: 50rem;
+  }
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+  }
+  .filters button {
+    font-size: 0.875rem;
+    min-height: 2.75rem;
+    padding: 0.5rem 1.2rem;
+    border: 1px solid #ffffff50;
+    border-radius: 2rem;
+    transition: background 0.2s;
+  }
+  .filters button:hover {
+    border-color: white;
+  }
+  .filters [aria-pressed='true'] {
+    background: var(--primary);
+    border-color: var(--primary);
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+    gap: 0.5rem;
+    grid-auto-flow: dense;
+  }
+  .tile {
+    height: auto;
+    aspect-ratio: 4/3;
+    overflow: hidden;
+    border-radius: 0.25rem;
+    cursor: zoom-in;
+  }
+  .tile :global(img) {
+    transition: transform 0.3s;
+  }
+  @media (hover: hover) {
+    .tile:hover :global(img) {
+      transform: scale(1.05);
+    }
+  }
+  .feature {
+    grid-column: 1/-1;
+    justify-self: center;
+    margin-block: 2.5rem;
+    border-radius: 1rem;
+    overflow: hidden;
+    box-shadow: 0 20px 50px #0009;
+    max-width: 100%;
+  }
+  .wide {
+    margin-top: 0.5rem;
+    overflow: hidden;
+    border-radius: 0.25rem;
+  }
+  @media (min-width: 40rem) {
+    .grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 48rem) {
+    .grid {
+      gap: 1rem;
+    }
+    .wide {
+      margin-top: 1rem;
+    }
+  }
+  @media (min-width: 64rem) {
+    .feature {
+      grid-column: 2;
+      margin-block: 3rem;
+      width: 78%;
+    }
+  }
+  @media (max-width: 24rem) {
+    .filters button {
+      font-size: 0.8rem;
+      padding: 0.5rem 0.75rem;
+    }
+    h2 {
+      font-size: 7.4vw;
+    }
+    h2 :global(svg) {
+      width: 1.5rem;
+    }
+  }
+</style>

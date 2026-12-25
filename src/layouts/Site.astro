@@ -1,0 +1,141 @@
+---
+import '../styles/global.css';
+import font from '@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2?url';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import Analytics from '../components/Analytics.astro';
+import { phone, studio, whatsapp } from '../data/studio';
+import { getImage } from 'astro:assets';
+import mural from '../assets/portfolio/5-crop.webp';
+
+interface Props {
+  title: string;
+  description: string;
+  service?: { title: string; photo: ImageMetadata; alt: string };
+  noindex?: boolean;
+}
+const { title, description, service, noindex = false } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const preview = await getImage({
+  src: service?.photo ?? mural,
+  width: 1200,
+  height: 630,
+  format: 'jpg',
+  quality: 84,
+});
+const image = new URL(preview.src, Astro.site);
+const business = {
+  '@type': 'ProfessionalService',
+  '@id': new URL('/#estudio', Astro.site),
+  name: 'Color Mural',
+  url: Astro.site,
+  logo: new URL('/images/colormural_icon.svg', Astro.site),
+  image,
+  description:
+    'Muralismo profesional en Chile y Santiago: murales decorativos y corporativos personalizados para empresas, oficinas y hogares.',
+  areaServed: ['Chile', 'Santiago de Chile'],
+  sameAs: [studio.instagram, whatsapp],
+  telephone: phone,
+  email: studio.email,
+  founder: {
+    '@type': 'Person',
+    name: 'Benjamín Contador',
+    jobTitle: 'Artista muralista',
+  },
+};
+const schema = {
+  '@context': 'https://schema.org',
+  ...(service
+    ? {
+        '@type': 'Service',
+        name: service.title,
+        serviceType: service.title,
+        description,
+        url: canonical,
+        areaServed: 'Chile',
+        provider: business,
+      }
+    : business),
+};
+---
+
+<!doctype html>
+<html lang="es-CL">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#2343ff" />
+    <meta
+      name="robots"
+      content={
+        noindex ? 'noindex,follow' : 'index,follow,max-image-preview:large'
+      }
+    />
+    {!noindex && <link rel="canonical" href={canonical} />}
+    <link rel="icon" href="/icon.png" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href={font}
+      crossorigin="anonymous"
+    />
+    <meta property="og:site_name" content="Color Mural" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_CL" />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content={
+        service?.alt ?? 'Mural floral de Color Mural en Santiago de Chile'
+      }
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    {!noindex && (
+      <script
+        type="application/ld+json"
+        is:inline
+        set:html={JSON.stringify(schema).replace(/</g, '\\u003c')}
+      />
+    )}
+  </head>
+  <body>
+    <a href="#contenido" class="skip">
+      Saltar al contenido
+    </a>
+    <Navbar />
+    <main id="contenido">
+      <slot />
+    </main>
+    <Footer />
+    <Analytics />
+    <script>
+      if (
+        matchMedia(
+          '(min-width: 48rem) and (prefers-reduced-motion: no-preference)'
+        ).matches &&
+        'IntersectionObserver' in window
+      ) {
+        const reveal = new IntersectionObserver((entries) => {
+          for (const entry of entries) {
+            if (!entry.isIntersecting) continue;
+            entry.target.classList.add('revealed');
+            reveal.unobserve(entry.target);
+          }
+        });
+        document
+          .querySelectorAll('[data-reveal]')
+          .forEach((el) => reveal.observe(el));
+      }
+    </script>
+  </body>
+</html>

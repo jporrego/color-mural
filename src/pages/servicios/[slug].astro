@@ -1,0 +1,92 @@
+---
+import type { InferGetStaticPropsType } from 'astro';
+import Site from '../../layouts/Site.astro';
+import Photo from '../../components/Photo.astro';
+import Contact from '../../components/Contact.astro';
+import { services } from '../../data/services';
+
+export function getStaticPaths() {
+  return services.map((service) => ({
+    params: { slug: service.slug },
+    props: { service },
+  }));
+}
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+const { service } = Astro.props;
+---
+
+<Site
+  title={service.title + ' en Chile | Color Mural'}
+  description={service.description}
+  {service}
+>
+  <article class="wrap narrow">
+    <a href="/#servicios">← Servicios</a>
+    <h1>{service.title}</h1>
+    <div class="columns">
+      <Photo
+        src={service.photo}
+        alt={service.alt}
+        sizes="(min-width:1152px) 528px, (min-width:800px) 48vw, 100vw"
+        widths={[400, 640, 960, 1280]}
+        priority
+      />
+      <div>
+        <h2>{service.heading}</h2>
+        {service.body.map((text) => (
+          <p>{text}</p>
+        ))}
+      </div>
+    </div>
+    <div class="brief">
+      <h2>¿Qué necesitas para cotizar?</h2>
+      <p>{service.brief}</p>
+      <a href="/#proceso">
+        Conoce el proceso, desde la visita hasta la entrega →
+      </a>
+    </div>
+  </article>
+  <Contact />
+</Site>
+<style>
+  article {
+    padding-block: 9rem 6rem;
+  }
+  h1 {
+    font-size: clamp(2.25rem, 6vw, 4.5rem);
+    margin: 1rem 0 3rem;
+    overflow-wrap: anywhere;
+  }
+  .columns {
+    display: grid;
+    align-items: center;
+    gap: 2rem;
+  }
+  article :global(img) {
+    border-radius: 0.75rem;
+  }
+  h2 {
+    font-size: clamp(1.5rem, 2.5vw, 2rem);
+  }
+  p {
+    margin-block: 1rem;
+    color: #fffd;
+    font-size: 1.125rem;
+    line-height: 1.6;
+  }
+  .brief {
+    max-width: 42rem;
+    margin: 4rem auto 0;
+  }
+  a {
+    color: #a4baff;
+    text-decoration: underline;
+    text-underline-offset: 0.25rem;
+  }
+  @media (min-width: 50rem) {
+    .columns {
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+    }
+  }
+</style>

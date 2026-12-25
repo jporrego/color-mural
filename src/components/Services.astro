@@ -1,0 +1,111 @@
+---
+import { services, processSummary } from '../data/services';
+import Icon from './Icon.astro';
+---
+
+<section id="servicios">
+  <div class="wrap narrow">
+    <p class="eyebrow">/ Servicios</p>
+    <h2>Muralismo profesional para empresas y espacios residenciales</h2>
+    <p class="intro">
+      Combinamos arte y estrategia para transformar oficinas, locales
+      comerciales y hogares, creando piezas únicas que potencian cada lugar.
+    </p>
+    <div class="cards">
+      {[...services, processSummary].map((service) => (
+        <article>
+          <h3>
+            <a
+              href={
+                'slug' in service
+                  ? '/servicios/' + service.slug + '/'
+                  : '#proceso'
+              }
+            >
+              {service.title} <span aria-hidden="true">↗</span>
+            </a>
+          </h3>
+          <ul>
+            {service.summary.map((item) => (
+              <li>
+                <Icon name="check" size={16} />
+                {item}
+              </li>
+            ))}
+          </ul>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+<style>
+  section {
+    padding-block: 6rem;
+    background:
+      radial-gradient(circle at left 25%, #2343ff24, transparent 22rem),
+      radial-gradient(circle at right 75%, #ffffff12, transparent 20rem),
+      #0b0b0f;
+  }
+  .eyebrow {
+    font-size: 0.875rem;
+    letter-spacing: 0.025em;
+    color: #fffb;
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+  }
+  h2,
+  .intro {
+    max-width: 48rem;
+  }
+  h2 {
+    font-size: clamp(1.875rem, 4vw, 3rem);
+  }
+  .intro {
+    margin-top: 1rem;
+    font-size: 1.125rem;
+    color: #ffffffda;
+  }
+  .cards {
+    margin-top: 2.5rem;
+    display: grid;
+    gap: 1.5rem;
+  }
+  article {
+    padding: 1.5rem;
+    background: #ffffff0d;
+    border: 1px solid #ffffff1a;
+    border-radius: 1rem;
+    box-shadow: 0 8px 16px #0002;
+  }
+  h3 {
+    font-size: 1.25rem;
+    line-height: 1.4;
+  }
+  a:hover {
+    text-decoration: underline;
+  }
+  span,
+  li :global(svg) {
+    color: #8ebaff;
+  }
+  ul {
+    display: grid;
+    gap: 0.75rem;
+    margin-top: 1rem;
+    color: #fffc;
+    font-size: 0.875rem;
+  }
+  li {
+    display: flex;
+    gap: 0.5rem;
+  }
+  li :global(svg) {
+    flex: none;
+    margin-top: 0.125rem;
+  }
+  @media (min-width: 48rem) {
+    .cards {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+</style>

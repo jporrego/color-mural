@@ -1,0 +1,189 @@
+import { test, expect } from '@playwright/test';
+import { readFileSync } from 'node:fs';
+
+const projects = JSON.parse(readFileSync('src/content/projects.json', 'utf8'));
+
+test.beforeEach(async ({ context, baseURL }) => {
+  // Exercise both analytics queues without sending real clicks or page views.
+  await context.route('**/*', (route) =>
+    route
+      .request()
+      .url()
+      .startsWith(baseURL + '/')
+      ? route.continue()
+      : route.fulfill({ status: 200, body: '', contentType: 'text/javascript' })
+  );
+});
+
+test('mobile navigation, filtered gallery, dialog focus and arrow keys', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  const media = [];
+  page.on('request', (req) => {
+    if (req.url().endsWith('.mp4')) media.push(req.url());
+  });
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Abrir menú' }).click();
+  await page.locator('#menu').getByText('Proyectos').click();
+  await expect(page).toHaveURL(/#proyectos$/);
+  await expect(page.locator('#menu')).not.toBeVisible();
+  expect(media).toEqual([]);
+
+  for (const filter of ['Interiores', 'Exteriores', 'Todos']) {
+    const button = page.getByRole('button', { name: filter, exact: true });
+    await button.click();
+    await expect(button).toHaveAttribute('aria-pressed', 'true');
+    const tiles = page.locator('a[data-category]:visible');
+    const expected = projects
+      .filter((item) => filter === 'Todos' || item.category === filter)
+      .sort((a, b) => a.order - b.order);
+    await expect(tiles).toHaveCount(expected.length);
+    await tiles.first().click();
+    const dialog = page.locator('#lightbox');
+    await expect(dialog).toBeVisible();
+    const photo = dialog.locator('img');
+    await expect(photo).toHaveAttribute('alt', expected[0].alt);
+    await photo.evaluate((el) => el.decode());
+    await page.keyboard.press('ArrowLeft');
+    await expect(photo).toHaveAttribute('alt', expected.at(-1).alt);
+    await page.keyboard.press('ArrowRight');
+    await dialog.getByRole('button', { name: 'Imagen siguiente' }).click();
+    await expect(photo).toHaveAttribute('alt', expected[1].alt);
+    await page.keyboard.press('Escape');
+    await expect(dialog).not.toBeVisible();
+    await expect(tiles.first()).toBeFocused();
+  }
+});
+
+test('copy never counts as a conversion and each contact link queues exactly one', async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, 'clipboard', {
+      value: {
+        writeText: async (text) => {
+          window.copied = text;
+        },
+      },
+    });
+  });
+  await page.goto('/');
+  const copy = page.getByRole('button', { name: 'Copiar hola@colormural.cl' });
+  await copy.click();
+  await expect(page.getByText('¡Copiado!')).toBeVisible();
+  expect(await page.evaluate(() => window.copied)).toBe('hola@colormural.cl');
+  const result = await page.evaluate(() => {
+    const timers = [];
+    const original = window.setTimeout;
+    // Capture the conversion fallback instead of opening a mail or phone app.
+    window.setTimeout = (fn, ms, ...args) => {
+      if (ms === 1000) {
+        timers.push(fn);
+        return 0;
+      }
+      return original(fn, ms, ...args);
+    };
+    for (const link of document.querySelectorAll('a[data-location]')) {
+      link.addEventListener('click', (event) => event.preventDefault(), {
+        once: true,
+      });
+      link.click();
+    }
+    window.setTimeout = original;
+    return {
+      timers: timers.length,
+      ads: window.dataLayer
+        .filter((a) => a[1] === 'conversion')
+        .map((a) => [a[2].contact_method, a[2].contact_location, a[2].send_to]),
+      meta: window.fbq.queue.map((a) => a[1]),
+    };
+  });
+  expect(result.timers).toBe(3);
+  expect(result.ads).toEqual(
+    [
+      ['email', 'navbar'],
+      ['email', 'contact_section'],
+      ['phone', 'contact_section'],
+      ['whatsapp', 'footer'],
+      ['whatsapp', 'floating_button'],
+    ].map((pair) => [...pair, 'AW-1009360898/yIFVCIC4mugcEILApuED'])
+  );
+  expect(result.meta.filter((evt) => evt === 'Contact')).toHaveLength(5);
+  expect(result.meta.filter((evt) => evt === 'OutboundClick')).toHaveLength(2);
+  expect(result.meta.filter((evt) => evt === 'PageView')).toHaveLength(1);
+});
+
+test('desktop video can be paused, mobile skips it, and gallery videos wait for visibility', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.setViewportSize({ width: 390, height: 844 });
+  const media = [];
+  page.on('request', (req) => {
+    if (req.url().endsWith('.mp4')) media.push(req.url());
+  });
+  await page.goto('/');
+  await expect(page.locator('#inicio video')).not.toHaveAttribute('src', /.+/);
+  expect(media).toEqual([]);
+  await page.setViewportSize({ width: 1366, height: 800 });
+  const background = page.locator('#inicio video');
+  await expect(background).toHaveJSProperty('paused', false);
+  await page.getByRole('button', { name: 'Pausar video de fondo' }).click();
+  await expect(background).toHaveJSProperty('paused', true);
+  expect(
+    media.every((url) => url.endsWith('colormural_light4.mp4'))
+  ).toBeTruthy();
+  const clip = page.locator('.feature video');
+  await clip.evaluate((el) =>
+    el.scrollIntoView({ block: 'center', behavior: 'instant' })
+  );
+  await expect(clip).toHaveJSProperty('paused', false);
+  await expect
+    .poll(() => clip.evaluate((el) => el.videoWidth))
+    .toBeGreaterThan(0);
+  await page
+    .locator('footer')
+    .evaluate((el) => el.scrollIntoView({ behavior: 'instant' }));
+  await expect(clip).toHaveJSProperty('paused', true);
+});
+
+test('static content, service routes and full images work without JavaScript', async ({
+  browser,
+  baseURL,
+}) => {
+  const context = await browser.newContext({
+    javaScriptEnabled: false,
+    baseURL,
+    viewport: { width: 360, height: 740 },
+  });
+  try {
+    await context.route('**/*', (route) =>
+      route
+        .request()
+        .url()
+        .startsWith(baseURL + '/')
+        ? route.continue()
+        : route.abort()
+    );
+    const page = await context.newPage();
+    await page.goto('/');
+    await expect(
+      page.locator('#proyectos [data-category]:visible')
+    ).toHaveCount(projects.length);
+    await expect(page.locator('.filters')).toBeHidden();
+    await expect(page.locator('.fallback')).toBeVisible();
+    await page.locator('a[data-category]').first().click();
+    await expect(page).toHaveURL(/\.webp$/);
+    await page.goBack();
+    for (const slug of ['murales-corporativos', 'murales-residenciales']) {
+      await page.locator('a[href="/servicios/' + slug + '/"]').click();
+      await expect(page.locator('h1')).toBeVisible();
+      await expect(page.locator('#contacto a[href^="tel:"]')).toBeVisible();
+      await page.locator('article a[href="/#servicios"]').click();
+      await expect(page).toHaveURL(/#servicios$/);
+    }
+  } finally {
+    await context.close();
+  }
+});
