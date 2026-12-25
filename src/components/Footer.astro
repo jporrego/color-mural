@@ -1,0 +1,87 @@
+---
+import { studio, whatsapp } from '../data/studio';
+---
+
+<footer>
+  <div class="wrap">
+    <p>
+      © {new Date().getFullYear()} Color Mural. Todos los derechos reservados.
+    </p>
+    <div>
+      <a
+        href={studio.instagram}
+        target="_blank"
+        rel="noopener noreferrer"
+        data-location="footer"
+      >
+        Instagram
+      </a>
+      <a
+        href={whatsapp}
+        target="_blank"
+        rel="noopener noreferrer"
+        data-location="footer"
+      >
+        WhatsApp
+      </a>
+    </div>
+  </div>
+  <a
+    class="whatsapp"
+    href={whatsapp}
+    target="_blank"
+    rel="noopener noreferrer"
+    data-location="floating_button"
+  >
+    <img src="/whatsapp.svg" width="24" height="24" alt="WhatsApp" />
+  </a>
+</footer>
+<style>
+  footer {
+    padding-block: 1.5rem;
+    font-size: 0.875rem;
+    color: #f7f5f2;
+  }
+  .wrap {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    max-width: 62.5rem;
+  }
+  footer a + a {
+    margin-left: 0.75rem;
+  }
+  footer a:hover {
+    text-decoration: underline;
+  }
+  .whatsapp {
+    position: fixed;
+    z-index: 4;
+    bottom: 5rem;
+    right: max(1.5rem, (100vw - 120rem)/2 + 1.5rem);
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    background: #25d366;
+    border-radius: 50%;
+    box-shadow: 0 4px 18px #0003;
+    transition: transform 0.2s;
+  }
+  .whatsapp:hover {
+    transform: scale(1.1);
+  }
+  @media (max-width: 47.99rem) {
+    footer {
+      font-size: 0.75rem;
+    }
+    .whatsapp {
+      bottom: 1rem;
+      right: 1rem;
+    }
+    footer .wrap {
+      padding-right: 4.5rem;
+    }
+  }
+</style>

@@ -1,0 +1,197 @@
+---
+import Photo from './Photo.astro';
+import Icon from './Icon.astro';
+import wall from '../assets/portfolio/5.webp';
+---
+
+<section id="inicio">
+  <div class="background cover">
+    <Photo
+      src={wall}
+      sizes="100vw"
+      alt="Mural floral de Color Mural en Santiago de Chile"
+      priority
+    />
+    <video
+      data-src="/videos/colormural_light4.mp4"
+      muted
+      playsinline
+      loop
+      preload="none"
+      aria-hidden="true"
+    ></video>
+  </div>
+  <div class="wrap">
+    <div class="intro">
+      <h1>
+        <img
+          src="/images/colormural.webp"
+          srcset="/images/colormural-2x.webp 2x, /images/colormural-3x.webp 3x"
+          alt="Color Mural"
+          width="300"
+          height="157"
+          fetchpriority="high"
+        />
+        <span class="sr-only">Muralismo profesional en Chile</span>
+      </h1>
+      <p>
+        Especialistas en diseño y pintura de murales para empresas y hogares en
+        Chile. Realizamos proyectos por encargo que potencian la identidad de tu
+        marca y renuevan tus espacios. Estudio dirigido por el artista Benjamín
+        Contador.
+      </p>
+    </div>
+    <a href="#contacto" class="cta">
+      Solicita una propuesta
+    </a>
+  </div>
+  <button
+    class="icon-button"
+    type="button"
+    aria-label="Pausar video de fondo"
+    hidden
+  >
+    <span class="pause">
+      <Icon name="pause" size={18} />
+    </span>
+    <span class="play">
+      <Icon name="play" size={18} />
+    </span>
+  </button>
+</section>
+<script>
+  const video = document.querySelector<HTMLVideoElement>('#inicio video')!;
+  const toggle = document.querySelector<HTMLButtonElement>('#inicio button')!;
+  const desktop = matchMedia(
+    '(min-width: 48rem) and (prefers-reduced-motion: no-preference)'
+  );
+  let visible = false;
+  let paused = false;
+  function update() {
+    if (!desktop.matches || !visible || document.hidden || paused) {
+      video.pause();
+      return;
+    }
+    if (!video.hasAttribute('src')) video.src = video.dataset.src!;
+    video.play().catch(() => {
+      /* The responsive photograph remains visible if autoplay is blocked. */
+    });
+  }
+  function syncButton() {
+    toggle.hidden = false;
+    toggle.classList.toggle('paused', video.paused);
+    toggle.setAttribute(
+      'aria-label',
+      video.paused ? 'Reproducir video de fondo' : 'Pausar video de fondo'
+    );
+  }
+  video.addEventListener('playing', () => {
+    video.classList.add('playing');
+    syncButton();
+  });
+  video.addEventListener('pause', syncButton);
+  toggle.addEventListener('click', () => {
+    paused = !video.paused;
+    update();
+  });
+  desktop.addEventListener('change', update);
+  document.addEventListener('visibilitychange', update);
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    update();
+  }).observe(video.parentElement!);
+</script>
+<style>
+  section {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: flex-end;
+    min-height: 100vh;
+    min-height: 100svh;
+  }
+  .background,
+  video {
+    position: absolute;
+    inset: 0;
+  }
+  .background {
+    z-index: -1;
+    filter: brightness(0.4);
+  }
+  video {
+    display: none;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .wrap {
+    padding: 8rem 1.5rem 5rem;
+  }
+  .intro {
+    display: flex;
+    align-items: flex-end;
+    gap: clamp(1.5rem, 4.5vw, 4rem);
+  }
+  h1 {
+    flex: none;
+    width: min(18.75rem, 100%);
+  }
+  p {
+    max-width: 45.5rem;
+    font-size: clamp(1.15rem, 2vw, 1.5rem);
+    line-height: 1.34;
+    font-weight: 500;
+  }
+  .cta {
+    margin: 3rem 0 0 1.5rem;
+  }
+  button {
+    position: absolute;
+    bottom: 1.5rem;
+    right: max(1.625rem, (100vw - 120rem)/2 + 1.625rem);
+    background: #0008;
+    border: 1px solid #fff6;
+  }
+  button.paused .pause,
+  button:not(.paused) .play {
+    display: none;
+  }
+  @media (min-width: 48rem) and (prefers-reduced-motion: no-preference) {
+    video.playing {
+      display: block;
+    }
+    .intro {
+      animation: rise 0.3s ease-out;
+    }
+  }
+  @media (max-width: 47.99rem), (prefers-reduced-motion: reduce) {
+    button {
+      display: none;
+    }
+  }
+  @media (max-width: 47.99rem) {
+    .wrap {
+      padding-top: clamp(7rem, 19svh, 10rem);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      align-self: stretch;
+      justify-content: space-between;
+      gap: 2rem;
+    }
+    .intro {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 1.5rem;
+    }
+    p {
+      font-size: 1.125rem;
+      line-height: 1.56;
+    }
+    .cta {
+      margin: 0;
+      font-size: 0.875rem;
+    }
+  }
+</style>

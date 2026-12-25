@@ -1,0 +1,26 @@
+---
+import Site from '../layouts/Site.astro';
+---
+
+<Site
+  title="Página no encontrada | Color Mural"
+  description="Vuelve al inicio para explorar los proyectos de Color Mural."
+  noindex
+>
+  <div class="wrap narrow">
+    <p class="eyebrow">Error 404</p>
+    <h1>Página no encontrada</h1>
+    <a class="cta" href="/">
+      Volver al inicio
+    </a>
+  </div>
+</Site>
+<style>
+  .wrap {
+    padding-block: 12rem;
+    min-height: 90svh;
+  }
+  .cta {
+    margin-top: 2rem;
+  }
+</style>

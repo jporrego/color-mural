@@ -1,0 +1,121 @@
+---
+import Icon from './Icon.astro';
+import { studio, phone } from '../data/studio';
+const options = [
+  {
+    icon: 'mail',
+    text: studio.email,
+    href: 'mailto:' + studio.email + '?subject=Proyecto%20de%20mural',
+  },
+  { icon: 'phone', text: studio.phone, href: 'tel:' + phone },
+] as const;
+---
+
+<section id="contacto">
+  <div data-reveal>
+    <h2>¿Listo para transformar tu espacio?</h2>
+    <p>Conversemos sobre tu proyecto.</p>
+    <div class="cards">
+      {options.map(({ icon, text, href }) => (
+        <div class="card">
+          <a href={href} data-location="contact_section">
+            <Icon name={icon} size={32} />
+            {text}
+          </a>
+          <button
+            hidden
+            class="icon-button"
+            type="button"
+            data-copy={text}
+            aria-label={'Copiar ' + text}
+          >
+            <Icon name="copy" size={20} />
+          </button>
+          <span role="status"></span>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+<script>
+  if (navigator.clipboard) {
+    for (const button of document.querySelectorAll<HTMLButtonElement>(
+      '[data-copy]'
+    )) {
+      const status = button.nextElementSibling!;
+      button.hidden = false;
+      let timer: number;
+      button.addEventListener('click', async () => {
+        clearTimeout(timer);
+        try {
+          await navigator.clipboard.writeText(button.dataset.copy!);
+          status.textContent = '¡Copiado!';
+        } catch {
+          status.textContent = 'Selecciona el texto para copiarlo.';
+        }
+        timer = window.setTimeout(() => {
+          status.textContent = '';
+        }, 2500);
+      });
+    }
+  }
+</script>
+<style>
+  section {
+    background: var(--primary);
+    padding: 6rem 1.5rem;
+    text-align: center;
+  }
+  h2 {
+    font-size: clamp(1.875rem, 4vw, 2.25rem);
+  }
+  p {
+    font-size: 1.25rem;
+    margin-top: 0.75rem;
+  }
+  .cards {
+    margin: 4rem auto 0;
+    max-width: 45rem;
+    display: grid;
+    gap: 1.5rem;
+  }
+  .card {
+    background: #ffffff16;
+    position: relative;
+    display: flex;
+    align-items: center;
+    border-radius: 1rem;
+    padding-inline: clamp(0.625rem, 3vw, 2rem);
+  }
+  a {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex: 1;
+    padding-block: 2rem;
+    font-weight: 500;
+    letter-spacing: 0.025em;
+    user-select: text;
+  }
+  a:hover {
+    text-decoration: underline;
+  }
+  span {
+    position: absolute;
+    inset: auto 0 0.5rem;
+    font-size: 0.75rem;
+  }
+  @media (min-width: 42rem) {
+    .cards {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  @media (max-width: 47.99rem) {
+    a {
+      font-size: 0.875rem;
+    }
+    p {
+      font-size: 1.125rem;
+    }
+  }
+</style>

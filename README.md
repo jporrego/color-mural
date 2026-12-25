@@ -1,64 +1,41 @@
 # Color Mural
 
-<p align="center">
-  <a href="https://colormural.cl/">
-    <img src="https://img.shields.io/badge/Live%20Production%20Site-colormural.cl-2bbc8a?style=for-the-badge" alt="Live Production Site" />
-  </a>
-</p>
+[Color Mural](https://colormural.cl/) is a Spanish-language portfolio for a mural studio in Santiago, Chile. Astro builds the site as static HTML. Native CSS and small TypeScript modules handle navigation, filters, the lightbox, video playback and contact actions.
 
+## Local development
 
-Color Mural is a single-page portfolio site for a muralism studio based in Santiago, Chile, built with
-Next.js and Tailwind CSS. It showcases highlighted projects, explains the
-painting process and makes it easy for visitors to get in touch.
+Use Node 24.22.1 (pinned in `.nvmrc`) and npm.
 
-
----
-
-## Features
-
-- Responsive layout with smooth scrolling sections
-- Project gallery with lightbox and inline video
-- Step-by-step process timeline
-- About and contact sections with a WhatsApp shortcut
-- Facebook Pixel analytics integration
-
-## Tech Stack
-
-- **Next.js 15** and **React 19** with **TypeScript**
-- **Tailwind CSS 4** for styling
-- Lucide icons and Motion animations
-
-## Getting Started
-
-1. Install dependencies
-
-   ```bash
-   npm install
-   ```
-
-2. Start the development server
-
-   ```bash
-   npm run dev
-   ```
-
-   The site will be available at <http://localhost:3000>.
-   Or visit the **live production site** here: [colormural.cl](https://colormural.cl/)
-
-## Project Structure
-
-```
-src/
-  app/
-    components/   # Reusable UI elements
-    page.tsx      # Wire-up for all sections
-  hooks/          # Custom React hooks
-public/
-  images/        # Portfolio images
-  videos/        # Inline gallery video
+```sh
+npm ci
+npm run dev
 ```
 
----
+The dev server defaults to <http://localhost:4321>. For the production build and checks, run the following from the repository root.
 
-Feel free to explore the code and reach out with any questions.
+```sh
+npm run lint
+npm run build
+npm test
+npm run preview
+```
 
+The preview serves `out/`. The export tests inspect the last build, checking links, image widths, SEO metadata, contact destinations and a 20 KiB compressed first-party JavaScript budget.
+
+For the browser tests, run `npm run test:e2e` after building. Playwright starts a temporary preview on port 4328 and intercepts third-party requests. Install a test browser once with `npx playwright install chromium`, or use an existing Google Chrome installation by setting `PLAYWRIGHT_CHANNEL=chrome`. The video checks require H.264 support. The tests mock clipboard writes and conversion events.
+
+## Editing the site
+
+- Add a source photo to `src/assets/portfolio/` and an entry in `src/content/projects.json`. Use a unique ID, an explicit display order, an accurate Spanish alt description, a path relative to the JSON file and a category of `Interiores` or `Exteriores`. The portrait video appears after the first six photos.
+- `src/content.config.ts` validates entries. `Photo.astro` generates AVIF and WebP candidates up to the source width or 1920px. The lightbox reuses them. Do not commit generated variants.
+- Edit `src/data/services.ts` to change service cards and their detail pages. The sitemap and service metadata use the same data. Keep service slugs stable and supply photos at least 1200px wide for social previews.
+- Update contact details and navigation in `src/data/studio.ts`. Analytics bootstrap code lives in `Analytics.astro`, with contact and outbound events in `src/scripts/tracking.ts`.
+- The two original SVG logos remain available in `public/images/`. Astro generates smaller lossless WebP versions at build time. Only the two published videos belong in `public/videos/`. Unpublished artwork and alternate videos are kept in `source-assets/`, outside the web root.
+
+## Cloudflare Pages
+
+Keep the existing domain and Pages project. Use `npm run build` and publish **`out/`**. The output directory is set in `astro.config.mjs` to match the previous static export. The build uses Node and Sharp, with no server runtime or image service required at the edge. If the Pages project pins a Node version, match `.nvmrc`. Keep optional platform packages enabled for Sharp and the Astro compiler.
+
+Only fingerprinted assets under `/_astro/` get immutable caching via `public/_headers`. The canonical origin is `https://colormural.cl`. Keep that value in sync with `public/robots.txt` when changing domains.
+
+The npm overrides are restricted to SVGO 4.1.0 to use patched CSS selector dependencies. Recheck the overrides when upgrading Astro or SVGO.

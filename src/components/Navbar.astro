@@ -1,0 +1,216 @@
+---
+import { links, studio } from '../data/studio';
+import Icon from './Icon.astro';
+const base = Astro.url.pathname === '/' ? '' : '/';
+---
+
+<header>
+  <div class="wrap">
+    <a href={base + '#inicio'}>
+      <img
+        width="20"
+        height="44"
+        alt="Color Mural, inicio"
+        src="/images/colormural_icon.webp"
+      />
+    </a>
+    <div class="details">
+      <p>
+        Contacto:{' '}
+        <a href={'mailto:' + studio.email} data-location="navbar">
+          {studio.email}
+        </a>
+      </p>
+      <p>
+        Instagram:{' '}
+        <a
+          href={studio.instagram}
+          data-location="navbar"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          @colormuralchile
+        </a>
+      </p>
+    </div>
+    <nav aria-label="Principal">
+      {links.map(([id, label]) => (
+        <a href={base + '#' + id}>{label}</a>
+      ))}
+    </nav>
+    <a class="cta" href={base + '#contacto'}>
+      Agenda tu proyecto
+    </a>
+    <button
+      class="icon-button"
+      aria-label="Abrir menú"
+      aria-haspopup="dialog"
+      aria-controls="menu"
+      hidden
+    >
+      <Icon name="menu" />
+    </button>
+  </div>
+</header>
+<dialog id="menu" aria-label="Menú principal">
+  <form method="dialog">
+    <button class="icon-button" aria-label="Cerrar menú">
+      <Icon name="close" />
+    </button>
+  </form>
+  <nav aria-label="Menú móvil">
+    {links.map(([id, label]) => (
+      <a href={base + '#' + id}>{label}</a>
+    ))}
+  </nav>
+  <a class="cta" href={base + '#contacto'}>
+    Agenda tu proyecto
+  </a>
+</dialog>
+<noscript>
+  <nav class="fallback" aria-label="Secciones">
+    {links.map(([id, label]) => (
+      <a href={base + '#' + id}>{label}</a>
+    ))}
+  </nav>
+</noscript>
+<script>
+  const header = document.querySelector('header')!;
+  const menu = document.querySelector<HTMLDialogElement>('#menu')!;
+  const open = header.querySelector('button')!;
+  open.hidden = false;
+  open.addEventListener('click', () => menu.showModal());
+  menu.addEventListener('click', (event) => {
+    if (!(event.target instanceof Element)) return;
+    const bounds = menu.getBoundingClientRect();
+    if (
+      event.target.closest('a') ||
+      event.clientX < bounds.left ||
+      event.clientX > bounds.right ||
+      event.clientY < bounds.top ||
+      event.clientY > bounds.bottom
+    )
+      menu.close();
+  });
+  matchMedia('(min-width:52rem)').addEventListener('change', () =>
+    menu.close()
+  );
+
+  let last = scrollY;
+  function updateHeader() {
+    header.classList.toggle('solid', scrollY > 150);
+    header.classList.toggle('away', scrollY > 350 && scrollY > last);
+    last = scrollY;
+  }
+  updateHeader();
+  window.addEventListener('scroll', updateHeader, { passive: true });
+</script>
+<style>
+  header {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 3;
+    transition:
+      background 0.3s,
+      transform 0.3s;
+  }
+  header.solid {
+    background: rgb(0 0 0 / 85%);
+    backdrop-filter: blur(12px);
+  }
+  header.away:not(:focus-within) {
+    transform: translateY(-100%);
+  }
+  .wrap {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.5rem;
+    font-size: 0.75rem;
+  }
+  .details,
+  header nav,
+  header .cta,
+  .fallback {
+    display: none;
+  }
+  .details a {
+    display: block;
+    text-decoration: underline;
+    margin-top: 0.2rem;
+  }
+  nav,
+  .cta {
+    text-transform: uppercase;
+  }
+  nav {
+    align-items: center;
+    letter-spacing: 0.025em;
+  }
+  nav a:hover {
+    text-decoration: underline;
+  }
+  header button {
+    margin-left: auto;
+  }
+  .cta {
+    padding: 0.5rem 1.5rem;
+  }
+  dialog {
+    width: min(20rem, 92vw);
+    padding: 2rem;
+    border-radius: 1rem;
+    max-height: 90dvh;
+  }
+  form {
+    position: absolute;
+    right: 0.5rem;
+    top: 0.5rem;
+  }
+  dialog nav {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    font-weight: 700;
+  }
+  dialog .cta {
+    display: block;
+    margin-top: 2rem;
+    font-size: 0.875rem;
+    padding: 0.8rem;
+  }
+  @media (max-width: 51.99rem) {
+    .fallback {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      padding: 6rem 1rem 1rem;
+      font-size: 0.875rem;
+    }
+  }
+  @media (min-width: 52rem) {
+    header button {
+      display: none;
+    }
+    header nav {
+      display: flex;
+      margin-inline: auto;
+    }
+    header .cta {
+      display: block;
+    }
+    header nav a + a::before {
+      content: '•';
+      display: inline-block;
+      margin-inline: clamp(0.4rem, 0.8vw, 0.75rem);
+    }
+  }
+  @media (min-width: 69rem) {
+    .details {
+      display: flex;
+      gap: 1rem;
+      line-height: 1.35;
+    }
+  }
+</style>

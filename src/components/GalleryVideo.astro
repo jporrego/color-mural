@@ -1,0 +1,80 @@
+---
+import { getImage } from 'astro:assets';
+import painting from '../assets/process/process1.webp';
+import mural from '../assets/portfolio/5-crop.webp';
+interface Props {
+  portrait?: boolean;
+}
+const { portrait = false } = Astro.props;
+const poster = await getImage({
+  src: portrait ? painting : mural,
+  width: portrait ? 320 : 640,
+  height: portrait ? 440 : 352,
+  format: 'webp',
+  quality: 72,
+});
+---
+
+<video
+  src={portrait ? '/videos/mural_light.mp4' : '/videos/colormural_light4.mp4'}
+  width={portrait ? 466 : 873}
+  height={portrait ? 640 : 480}
+  class:list={{ portrait }}
+  aria-label={
+    portrait
+      ? 'Proceso de creación de un mural de Color Mural'
+      : 'Selección de proyectos de Color Mural'
+  }
+  loop
+  muted
+  playsinline
+  controls
+  preload="none"
+  poster={poster.src}
+></video>
+<script>
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  for (const video of document.querySelectorAll<HTMLVideoElement>(
+    '[data-video] video'
+  )) {
+    let visible = false;
+    let userPaused = false;
+    function update() {
+      if (!visible || document.hidden) video.pause();
+      else if (!reduce.matches && !userPaused)
+        video.play().catch(() => {
+          /* Native controls remain available. */
+        });
+    }
+    video.addEventListener('pause', () => {
+      if (visible && !document.hidden && !reduce.matches) userPaused = true;
+    });
+    video.addEventListener('play', () => {
+      userPaused = false;
+    });
+    reduce.addEventListener('change', () =>
+      reduce.matches ? video.pause() : update()
+    );
+    document.addEventListener('visibilitychange', update);
+    new IntersectionObserver(
+      ([entry]) => {
+        visible = entry.intersectionRatio >= 0.15;
+        update();
+      },
+      { threshold: 0.15 }
+    ).observe(video);
+  }
+</script>
+<style>
+  video {
+    width: 100%;
+    height: auto;
+    background: #101014;
+    aspect-ratio: 873 / 480;
+  }
+  .portrait {
+    aspect-ratio: 466 / 640;
+    width: min(100%, 61.9vh);
+    max-height: 85vh;
+  }
+</style>

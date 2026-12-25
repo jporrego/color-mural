@@ -1,0 +1,100 @@
+[
+  {
+    "id": "laguna-andina",
+    "order": 1,
+    "category": "Interiores",
+    "photo": "../assets/portfolio/1.webp",
+    "alt": "Laguna azul, vicuñas y cumbres nevadas en un mural de paisaje andino"
+  },
+  {
+    "id": "fachada-ilustrada",
+    "order": 2,
+    "category": "Exteriores",
+    "photo": "../assets/portfolio/2.webp",
+    "alt": "Personajes e ilustraciones de colores sobre la fachada blanca de un edificio"
+  },
+  {
+    "id": "geometria",
+    "order": 3,
+    "category": "Exteriores",
+    "photo": "../assets/portfolio/3.webp",
+    "alt": "Formas geométricas de colores en el suelo, los bancos y el techo de un paseo peatonal"
+  },
+  {
+    "id": "cafeteria",
+    "order": 4,
+    "category": "Interiores",
+    "photo": "../assets/portfolio/4.webp",
+    "alt": "Equipo de una cafetería junto al mural de una planta de café"
+  },
+  {
+    "id": "flores",
+    "order": 5,
+    "category": "Exteriores",
+    "photo": "../assets/portfolio/5.webp",
+    "alt": "Flores de gran formato pintadas a lo largo de un muro junto a la calle"
+  },
+  {
+    "id": "hojas",
+    "order": 6,
+    "category": "Exteriores",
+    "photo": "../assets/portfolio/6.webp",
+    "alt": "Hojas tropicales y flores amarillas en un muro urbano al atardecer"
+  },
+  {
+    "id": "paisaje-volcan",
+    "order": 7,
+    "category": "Interiores",
+    "photo": "../assets/portfolio/im1.jpg",
+    "alt": "Volcán nevado, lago y bosque otoñal pintados en un muro interior"
+  },
+  {
+    "id": "bosque",
+    "order": 8,
+    "category": "Interiores",
+    "photo": "../assets/portfolio/im2.jpg",
+    "alt": "Mural de bosque con árboles y helechos que enmarcan un lago"
+  },
+  {
+    "id": "balcon",
+    "order": 9,
+    "category": "Exteriores",
+    "photo": "../assets/portfolio/7.webp",
+    "alt": "Casitas de pájaros y vegetación pintadas en el muro de un balcón"
+  },
+  {
+    "id": "escultura",
+    "order": 10,
+    "category": "Interiores",
+    "photo": "../assets/portfolio/8.webp",
+    "alt": "Pintura en trampantojo de una escultura clásica sobre un pedestal"
+  },
+  {
+    "id": "fachada-comercial",
+    "order": 11,
+    "category": "Exteriores",
+    "photo": "../assets/portfolio/9.webp",
+    "alt": "Fachada ilustrada con muebles y objetos de una casa en tonos morados y amarillos"
+  },
+  {
+    "id": "pintura-compartida",
+    "order": 12,
+    "category": "Exteriores",
+    "photo": "../assets/portfolio/10.webp",
+    "alt": "Un muralista acompaña a una niña mientras pinta una casa en un muro"
+  },
+  {
+    "id": "local",
+    "order": 13,
+    "category": "Interiores",
+    "photo": "../assets/portfolio/11.webp",
+    "alt": "Personaje con sombrero y motivos vegetales sobre el muro violeta de un local"
+  },
+  {
+    "id": "olas",
+    "order": 14,
+    "category": "Interiores",
+    "photo": "../assets/portfolio/12.webp",
+    "alt": "Olas en tonos turquesa y azul sobre el muro de un comedor"
+  }
+]
