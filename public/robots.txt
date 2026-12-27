@@ -1,5 +1,6 @@
 User-Agent: *
 Allow: /
+Disallow: /cdn-cgi/
 
 User-Agent: Amazonbot
 Disallow: /

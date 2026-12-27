@@ -21,6 +21,10 @@ test('canonical and sitemap URLs match static pages, including service pages', (
     read('robots.txt'),
     /Sitemap: https:\/\/colormural\.cl\/sitemap\.xml/
   );
+  assert.match(
+    read('robots.txt'),
+    /^User-Agent: \*\r?\nAllow: \/\r?\nDisallow: \/cdn-cgi\/$/m
+  );
   assert.match(read('robots.txt'), /User-Agent: GPTBot\s+Disallow: \//);
   const expected = new Set();
   const titles = new Set();
