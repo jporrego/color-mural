@@ -1,0 +1,88 @@
+---
+import type { Project } from '../data/portfolio';
+import { projectPath } from '../data/portfolio';
+import Photo from './Photo.astro';
+interface Props {
+  projects: Project[];
+  heading: string;
+}
+const { projects, heading } = Astro.props;
+const sizes =
+  projects.length === 2
+    ? '(min-width:72rem) 524px, (min-width:48rem) calc(50vw - 52px), (min-width:40rem) calc(50vw - 36px), calc(100vw - 48px)'
+    : '(min-width:72rem) 342px, (min-width:48rem) calc((100vw - 128px) / 3), (min-width:40rem) calc((100vw - 96px) / 3), calc(100vw - 48px)';
+---
+
+<section>
+  <h2>{heading}</h2>
+  <ul>
+    {projects.map(({ id, data }) => (
+      <li>
+        <a href={projectPath(id)}>
+          <div class="frame cover">
+            <Photo
+              src={data.photo}
+              alt={data.alt}
+              sizes={sizes}
+              widths={[400, 640, 960, 1280]}
+            />
+          </div>
+          <span>
+            {data.caption} <b aria-hidden="true">↗</b>
+          </span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</section>
+<style>
+  section {
+    margin-top: clamp(3rem, 7vw, 6rem);
+    border-top: 1px solid #fff3;
+    padding-top: 2rem;
+  }
+  h2 {
+    font-size: clamp(1.65rem, 3vw, 2.5rem);
+    margin-bottom: 1.5rem;
+  }
+  ul {
+    display: grid;
+    gap: 1.5rem;
+  }
+  a {
+    display: block;
+  }
+  .frame {
+    aspect-ratio: 4/3;
+    height: auto;
+    overflow: hidden;
+    border-radius: 0.65rem;
+  }
+  span {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 0.875rem;
+    font-size: 1.1rem;
+    font-weight: 500;
+    line-height: 1.35;
+  }
+  b,
+  a:hover {
+    color: #afc4ff;
+  }
+  @media (min-width: 40rem) {
+    ul {
+      grid-auto-columns: minmax(0, 1fr);
+      grid-auto-flow: column;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) and (hover: hover) {
+    .frame :global(img) {
+      transition: transform 0.3s;
+    }
+    a:hover :global(img) {
+      transform: scale(1.04);
+    }
+  }
+</style>

@@ -6,7 +6,8 @@ const tiles = [
 ];
 const dialog = gallery.querySelector<HTMLDialogElement>('#lightbox')!;
 const container = dialog.querySelector<HTMLElement>('.photo')!;
-const caption = dialog.querySelector('figcaption')!;
+const caption = dialog.querySelector('figcaption span')!;
+const projectLink = dialog.querySelector<HTMLAnchorElement>('figcaption a')!;
 let selection = tiles;
 let current = 0;
 
@@ -18,11 +19,11 @@ for (const button of buttons) {
     for (const other of buttons)
       other.setAttribute('aria-pressed', String(button === other));
     for (const tile of tiles)
-      tile.hidden = !all && tile.dataset.category !== filter;
+      tile.closest('figure')!.hidden = !all && tile.dataset.category !== filter;
     for (const video of gallery.querySelectorAll<HTMLElement>('[data-video]'))
       video.hidden = !all;
 
-    selection = tiles.filter((tile) => !tile.hidden);
+    selection = tiles.filter((tile) => !tile.closest('figure')!.hidden);
     gallery.querySelector('[role="status"]')!.textContent =
       `${selection.length} imágenes`;
   });
@@ -40,6 +41,10 @@ function show(index: number) {
   img.sizes = sizes;
   img.loading = 'eager';
   container.replaceChildren(picture);
+  projectLink.href = selection[current]
+    .closest('figure')!
+    .querySelector('figcaption a')!
+    .getAttribute('href')!;
   caption.textContent = `${current + 1} / ${selection.length} · ${img.alt}`;
 }
 

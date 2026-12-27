@@ -1,0 +1,198 @@
+---
+import Site from '../layouts/Site.astro';
+import Photo from '../components/Photo.astro';
+import Contact from '../components/Contact.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { areas } from '../data/studio';
+import { services, servicePath } from '../data/services';
+import sketch from '../assets/process/design.webp';
+import '../styles/detail.css';
+
+const name = '¿Cuánto cuesta pintar un mural en Santiago?';
+const alt = 'Una mano dibuja un boceto digital con lápiz y tableta';
+const questions = [
+  [
+    '¿Cómo se calcula el valor por metro cuadrado?',
+    'El ancho por el alto nos da la superficie de referencia. Después distinguimos los sectores de fondo, las zonas de detalle y los espacios que quedan libres. Dos paredes de igual tamaño pueden requerir tiempos de dibujo y pintura muy diferentes. Por eso preparamos una cotización para cada diseño.',
+  ],
+  [
+    '¿Necesito llegar con un diseño listo?',
+    'Puedes partir de una idea, un color o una foto del lugar. Cuéntanos qué quieres destacar y qué te gustaría conservar. Preparamos un boceto digital para revisar juntos la composición y los colores antes de pintar.',
+  ],
+  [
+    '¿Pueden pintar sobre cualquier superficie?',
+    'Primero revisamos el material y el estado del muro. Mándanos un detalle si hay grietas, humedad o pintura descascarada. Así podemos evaluar si hace falta preparar la superficie antes de programar el trabajo.',
+  ],
+  [
+    '¿Qué pintura se utiliza en un muro exterior?',
+    'Depende del soporte y de su exposición al sol y a la lluvia. Para recomendar una pintura de exterior necesitamos saber de qué está hecho el muro, si ya está pintado y si recibe agua directa. Revisamos esos antecedentes en la visita.',
+  ],
+  [
+    '¿Cuánto demora la realización de un mural?',
+    'El calendario incluye el boceto, su aprobación, la preparación del muro y las jornadas de pintura. La altura, el nivel de detalle y los horarios de acceso influyen en los tiempos. Si necesitas inaugurar un local o entregar una obra, indícanos la fecha al pedir la propuesta.',
+  ],
+  [
+    '¿Cómo contrato a un muralista para mi empresa?',
+    'Envíanos fotos, medidas y una breve descripción del lugar. Indica si hay lineamientos de marca y quién aprobará el diseño. Revisamos el espacio, acordamos el alcance y, una vez aprobados el boceto y el presupuesto, agendamos la pintura.',
+  ],
+  [
+    '¿Realizan murales fuera de Santiago?',
+    'Sí, evaluamos encargos en regiones. Envíanos la localidad y las condiciones de acceso para considerar el traslado y coordinar la visita y las etapas de pintura.',
+  ],
+];
+---
+
+<Site
+  title="Cómo cotizar un mural en Santiago y regiones | Color Mural"
+  description="Qué influye en el precio de un mural, cómo medir tu pared y qué fotos enviar para solicitar un presupuesto a los muralistas de Color Mural."
+  page={{ type: 'WebPage', name, photo: sketch, alt }}
+>
+  <article class="wrap narrow detail">
+    <Breadcrumbs current="Cotizar un mural" />
+    <h1>{name}</h1>
+    <p class="lead">
+      El valor de un mural depende del tamaño, del trabajo que lleva el dibujo y
+      de las condiciones del lugar. Con dos fotos, las medidas y la comuna
+      podemos empezar a preparar tu propuesta.
+    </p>
+    <div class="columns prose">
+      <Photo
+        src={sketch}
+        alt={alt}
+        sizes="(min-width:72rem) 512px, (min-width:50rem) calc(50vw - 64px), (min-width:48rem) calc(100vw - 80px), calc(100vw - 48px)"
+        widths={[400, 640, 960, 1280]}
+        priority
+      />
+      <div>
+        <h2>De la pared al presupuesto</h2>
+        <p>
+          Una forma geométrica puede cubrir un muro completo en pocos trazos. Un
+          paisaje del mismo tamaño puede llevar varios planos de vegetación y
+          decenas de detalles. El boceto nos permite estimar ese trabajo.
+        </p>
+        <p>
+          También importa cómo llegamos al muro. Para una fachada alta hay que
+          considerar el espacio para trabajar en altura. En una oficina, los
+          horarios de acceso pueden definir en cuántas etapas se pinta.
+        </p>
+        <p>
+          <a href="/#proceso">
+            Conoce las etapas del proyecto <span aria-hidden="true">↗</span>
+          </a>
+        </p>
+      </div>
+    </div>
+    <section class="panel prose" id="medidas">
+      <h2>Qué enviar para cotizar tu mural</h2>
+      <ol>
+        <li>
+          <strong>Dos fotos.</strong> Una de frente que muestre el muro entero y
+          otra de cerca para ver la textura. Si hay muebles, deja que se vean en
+          la primera toma.
+        </li>
+        <li>
+          <strong>Ancho y alto.</strong> Mide en metros la zona que quieres
+          pintar. Por ejemplo, un paño de 4 m de ancho por 2,5 m de alto tiene
+          10 m². Si hay ventanas o puertas, indica sus medidas por separado.
+        </li>
+        <li>
+          <strong>Ubicación y acceso.</strong> Dinos la comuna, si es interior o
+          exterior y qué horarios están disponibles.
+        </li>
+        <li>
+          <strong>Tu idea.</strong> Describe el ambiente que quieres lograr. Si
+          tienes referencias de colores, una imagen o una fecha en mente,
+          inclúyelas.
+        </li>
+      </ol>
+      <a class="cta" href="#contacto">
+        Solicitar una propuesta
+      </a>
+    </section>
+    <section class="questions prose">
+      <h2>Preguntas antes de encargar un mural</h2>
+      {questions.map(([question, answer]) => (
+        <details>
+          <summary>{question}</summary>
+          <p>{answer}</p>
+        </details>
+      ))}
+    </section>
+    <section class="area prose">
+      <h2>¿En qué comunas trabajamos?</h2>
+      <p>
+        Realizamos murales por encargo en {areas}. También puedes consultarnos
+        por otras comunas de la Región Metropolitana y por proyectos en
+        regiones.
+      </p>
+      <p>
+        Para un departamento, revisa con la administración los horarios de
+        trabajo permitidos. Para un local a la calle, incluye una foto de la
+        vereda y de la entrada para que podamos evaluar el acceso.
+      </p>
+      <nav aria-label="Servicios de muralismo">
+        {services.map((s) => (
+          <a href={servicePath(s.slug)}>
+            {s.title} <span aria-hidden="true">↗</span>
+          </a>
+        ))}
+      </nav>
+    </section>
+  </article>
+  <Contact />
+</Site>
+<style>
+  ol {
+    margin: 1.5rem 0 2rem;
+    display: grid;
+    gap: 1rem;
+    max-width: 48rem;
+    list-style: decimal;
+    padding-left: 1.5rem;
+  }
+  li {
+    padding-left: 0.4rem;
+  }
+  li::marker {
+    color: #a4baff;
+    font-weight: 600;
+  }
+  strong {
+    color: white;
+  }
+  .questions,
+  .area {
+    margin: clamp(3rem, 7vw, 6rem) auto 0;
+    max-width: 50rem;
+  }
+  h2 {
+    margin-bottom: 1.75rem;
+  }
+  details {
+    border-bottom: 1px solid #fff3;
+  }
+  summary {
+    font-size: clamp(1.1rem, 2vw, 1.3rem);
+    font-weight: 500;
+    padding-block: 1.25rem;
+    cursor: pointer;
+  }
+  summary::marker,
+  summary:hover,
+  details[open] summary {
+    color: #afc4ff;
+  }
+  .questions details p {
+    margin: 0 0 1.5rem;
+  }
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 1.75rem;
+    color: #afc4ff;
+    margin-top: 2rem;
+  }
+  nav a:hover {
+    text-decoration: underline;
+  }
+</style>

@@ -1,0 +1,66 @@
+/* Shared layout for content pages. The homepage retains its own styles. */
+.detail {
+  padding-block: clamp(7rem, 12vw, 9rem) clamp(4rem, 8vw, 7rem);
+}
+.detail h1 {
+  font-size: clamp(2.25rem, 5.5vw, 4.5rem);
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  line-height: 1.04;
+}
+.detail .lead {
+  font-size: clamp(1.1rem, 2.25vw, 1.45rem);
+  line-height: 1.5;
+  max-width: 50rem;
+  margin-top: 1.5rem;
+  color: #e2e3eb;
+}
+.detail .prose h2 {
+  font-size: clamp(1.65rem, 3.25vw, 2.5rem);
+  text-wrap: balance;
+  letter-spacing: -0.025em;
+}
+.detail .prose p,
+.detail .prose li {
+  font-size: clamp(1rem, 1.65vw, 1.125rem);
+  line-height: 1.65;
+  color: #dedee5;
+}
+.detail .prose p {
+  margin-top: 1rem;
+}
+.detail .prose p a {
+  color: #afc4ff;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+.detail .prose p a:hover {
+  color: #fff;
+}
+.detail .panel {
+  border-radius: 1rem;
+  padding: clamp(1.3rem, 4vw, 3rem);
+  background:
+    radial-gradient(ellipse at top right, #2343ff32, transparent 70%), #101117;
+  border: 1px solid #ffffff24;
+}
+.detail .panel p {
+  max-width: 45rem;
+}
+.detail .columns {
+  display: grid;
+  align-items: center;
+  gap: 2rem;
+  margin-block: clamp(2.5rem, 6vw, 5rem);
+}
+.detail .columns img {
+  border-radius: 0.7rem;
+  width: 100%;
+}
+@media (min-width: 50rem) {
+  .detail .columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 3rem;
+  }
+}

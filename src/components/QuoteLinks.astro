@@ -1,0 +1,29 @@
+---
+import { quotePath } from '../data/studio';
+---
+
+<div class="actions">
+  <a class="cta" href="#contacto">
+    Cotiza tu mural
+  </a>
+  <a href={quotePath}>
+    Cómo preparar tu cotización <span aria-hidden="true">↗</span>
+  </a>
+</div>
+<style>
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.25rem 1.75rem;
+    margin-top: 1.75rem;
+  }
+  a + a {
+    color: #afc4ff;
+    text-underline-offset: 0.25em;
+    font-weight: 500;
+  }
+  a + a:hover {
+    text-decoration: underline;
+  }
+</style>

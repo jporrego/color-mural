@@ -24,26 +24,25 @@ import wall from '../assets/portfolio/5.webp';
   </div>
   <div class="wrap">
     <div class="intro">
-      <h1>
-        <img
-          src="/images/colormural.webp"
-          srcset="/images/colormural-2x.webp 2x, /images/colormural-3x.webp 3x"
-          alt="Color Mural"
-          width="300"
-          height="157"
-          fetchpriority="high"
-        />
-        <span class="sr-only">Muralismo profesional en Chile</span>
-      </h1>
-      <p>
-        Especialistas en diseño y pintura de murales para empresas y hogares en
-        Chile. Realizamos proyectos por encargo que potencian la identidad de tu
-        marca y renuevan tus espacios. Estudio dirigido por el artista Benjamín
-        Contador.
-      </p>
+      <img
+        class="brand"
+        src="/images/colormural.webp"
+        srcset="/images/colormural-2x.webp 2x, /images/colormural-3x.webp 3x"
+        alt="Color Mural"
+        width="300"
+        height="157"
+        fetchpriority="high"
+      />
+      <div class="message">
+        <h1>Muralistas en Santiago para empresas y hogares</h1>
+        <p>
+          Diseñamos y pintamos murales por encargo en Santiago y regiones. Un
+          estudio de muralismo dirigido por Benjamín Contador.
+        </p>
+      </div>
     </div>
     <a href="#contacto" class="cta">
-      Solicita una propuesta
+      Cotiza tu mural
     </a>
   </div>
   <button
@@ -134,18 +133,27 @@ import wall from '../assets/portfolio/5.webp';
     align-items: flex-end;
     gap: clamp(1.5rem, 4.5vw, 4rem);
   }
-  h1 {
+  .brand {
     flex: none;
     width: min(18.75rem, 100%);
   }
+  .message {
+    max-width: 44rem;
+  }
+  h1 {
+    font-size: clamp(1.75rem, 2.65vw, 2.625rem);
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+    line-height: 1.12;
+  }
   p {
-    max-width: 45.5rem;
-    font-size: clamp(1.15rem, 2vw, 1.5rem);
+    margin-top: 0.875rem;
+    font-size: clamp(1.1rem, 1.5vw, 1.25rem);
     line-height: 1.34;
     font-weight: 500;
   }
   .cta {
-    margin: 3rem 0 0 1.5rem;
+    margin-top: 2.5rem;
   }
   button {
     position: absolute;
@@ -181,14 +189,17 @@ import wall from '../assets/portfolio/5.webp';
       justify-content: space-between;
       gap: 2rem;
     }
+    .brand {
+      width: min(18.75rem, 78vw, 36svh);
+    }
     .intro {
       flex-direction: column;
       align-items: flex-start;
       gap: 1.5rem;
     }
     p {
-      font-size: 1.125rem;
-      line-height: 1.56;
+      font-size: 1.0625rem;
+      line-height: 1.5;
     }
     .cta {
       margin: 0;

@@ -2,6 +2,11 @@ import { test, expect } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 
 const projects = JSON.parse(readFileSync('src/content/projects.json', 'utf8'));
+const serviceSlugs = [
+  'murales-corporativos',
+  'murales-residenciales',
+  'murales-para-fachadas',
+];
 
 test.beforeEach(async ({ context, baseURL }) => {
   // Exercise both analytics queues without sending real clicks or page views.
@@ -20,10 +25,21 @@ test('each landing page starts both low priority tags and queues one page view',
 }) => {
   for (const path of [
     '/',
-    '/servicios/murales-corporativos/',
-    '/servicios/murales-residenciales/',
+    ...serviceSlugs.map((slug) => '/servicios/' + slug + '/'),
+    ...projects.map((project) => '/proyectos/' + project.id + '/'),
+    '/cotizar-mural/',
   ]) {
-    await page.goto(path);
+    const response = await page.goto(path);
+    expect(response.status(), path).toBe(200);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+      'href',
+      'https://colormural.cl' + path
+    );
+    await expect(page.locator('header .cta')).toHaveAttribute(
+      'href',
+      '#contacto'
+    );
+    await expect(page.locator('h1')).toBeVisible();
     const state = await page.evaluate(() => ({
       tags: Array.from(
         document.querySelectorAll(
@@ -67,10 +83,10 @@ test('mobile service images account for gutters at 1.75x density', async ({
         : route.abort()
     );
     const page = await context.newPage();
-    for (const slug of ['murales-corporativos', 'murales-residenciales']) {
+    for (const slug of serviceSlugs) {
       await page.goto('/servicios/' + slug + '/');
       const width = await page
-        .locator('article picture img')
+        .locator('article .columns picture img')
         .evaluate(async (img) => {
           await img.decode();
           const bitmap = await createImageBitmap(img);
@@ -105,10 +121,12 @@ test('mobile navigation, filtered gallery, dialog focus and arrow keys', async (
     await button.click();
     await expect(button).toHaveAttribute('aria-pressed', 'true');
     const tiles = page.locator('a[data-category]:visible');
+    const links = page.locator('.grid figcaption a:visible');
     const expected = projects
       .filter((item) => filter === 'Todos' || item.category === filter)
       .sort((a, b) => a.order - b.order);
     await expect(tiles).toHaveCount(expected.length);
+    await expect(links).toHaveCount(expected.length);
     await tiles.first().click();
     const dialog = page.locator('#lightbox');
     await expect(dialog).toBeVisible();
@@ -117,9 +135,17 @@ test('mobile navigation, filtered gallery, dialog focus and arrow keys', async (
     await photo.evaluate((el) => el.decode());
     await page.keyboard.press('ArrowLeft');
     await expect(photo).toHaveAttribute('alt', expected.at(-1).alt);
+    await expect(dialog.getByRole('link')).toHaveAttribute(
+      'href',
+      '/proyectos/' + expected.at(-1).id + '/'
+    );
     await page.keyboard.press('ArrowRight');
     await dialog.getByRole('button', { name: 'Imagen siguiente' }).click();
     await expect(photo).toHaveAttribute('alt', expected[1].alt);
+    await expect(dialog.getByRole('link')).toHaveAttribute(
+      'href',
+      '/proyectos/' + expected[1].id + '/'
+    );
     await page.keyboard.press('Escape');
     await expect(dialog).not.toBeVisible();
     await expect(tiles.first()).toBeFocused();
@@ -163,6 +189,9 @@ test('copy never counts as a conversion and each contact link queues exactly one
     window.setTimeout = original;
     return {
       timers: timers.length,
+      analytics: window.dataLayer
+        .filter((a) => a[1] === 'contact_click')
+        .map((a) => a[2]),
       ads: window.dataLayer
         .filter((a) => a[1] === 'conversion')
         .map((a) => [a[2].contact_method, a[2].contact_location, a[2].send_to]),
@@ -170,6 +199,14 @@ test('copy never counts as a conversion and each contact link queues exactly one
     };
   });
   expect(result.timers).toBe(3);
+  expect(result.analytics).toEqual(
+    result.ads.map(([method, location]) => ({
+      send_to: 'G-DPRRN2C238',
+      contact_method: method,
+      contact_location: location,
+      contact_path: '/',
+    }))
+  );
   expect(result.ads).toEqual(
     [
       ['email', 'navbar'],
@@ -229,6 +266,96 @@ test('desktop video can be paused, mobile skips it, and gallery videos wait for 
   );
 });
 
+test('a project leads to its service, quote guide and local contact section', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto('/');
+  await page.locator('a[data-category]').first().click();
+  await page
+    .getByRole('link', { name: /Ver proyecto/ })
+    .first()
+    .click();
+  await expect(page).toHaveURL(/\/proyectos\/laguna-andina\/$/);
+  await expect(page.locator('h1')).toHaveText(projects[0].caption);
+  await page.locator('.story .prose a').click();
+  await expect(page).toHaveURL(/\/servicios\/murales-residenciales\/$/);
+  await page.locator('.actions a[href="/cotizar-mural/"]').click();
+  await expect(page.locator('details')).toHaveCount(7);
+  await page.locator('summary').first().focus();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('details[open] p')).toBeVisible();
+  await page.locator('main .cta').click();
+  await expect(page).toHaveURL(/\/cotizar-mural\/#contacto$/);
+  await expect(page.locator('#contacto')).toBeInViewport();
+});
+
+test('GA4 records the page, without query data or a second Ads conversion', async ({
+  page,
+}) => {
+  for (const path of [
+    '/cotizar-mural/',
+    '/proyectos/flores/',
+    '/servicios/murales-para-fachadas/',
+  ]) {
+    await page.goto(path + '?utm_source=example#contacto');
+    const events = await page.evaluate(() => {
+      const link = document.querySelector('footer .whatsapp');
+      link.addEventListener('click', (e) => e.preventDefault(), { once: true });
+      link.click();
+      return {
+        google: window.dataLayer
+          .filter((args) => args[0] === 'event')
+          .map((args) => [args[1], args[2]]),
+        contacts: window.fbq.queue.filter((args) => args[1] === 'Contact')
+          .length,
+      };
+    });
+    expect(events.contacts).toBe(1);
+    expect(events.google).toEqual([
+      [
+        'contact_click',
+        {
+          send_to: 'G-DPRRN2C238',
+          contact_method: 'whatsapp',
+          contact_location: 'floating_button',
+          contact_path: path,
+        },
+      ],
+      [
+        'conversion',
+        {
+          send_to: 'AW-1009360898/yIFVCIC4mugcEILApuED',
+          contact_method: 'whatsapp',
+          contact_location: 'floating_button',
+        },
+      ],
+    ]);
+  }
+});
+
+test('narrow phones and tablets fit the gallery, guide and detail layouts', async ({
+  page,
+}) => {
+  for (const path of [
+    '/',
+    '/proyectos/balcon/',
+    '/proyectos/flores/',
+    '/servicios/murales-para-fachadas/',
+    '/cotizar-mural/',
+  ]) {
+    await page.goto(path);
+    await page.evaluate(() => document.fonts.ready);
+    for (const width of [320, 375, 640, 768, 832, 1104, 1366]) {
+      await page.setViewportSize({ width, height: 800 });
+      expect(
+        await page.evaluate(() => document.documentElement.scrollWidth),
+        path + ' at ' + width
+      ).toBeLessThanOrEqual(width);
+    }
+  }
+});
+
 test('static content, service routes and full images work without JavaScript', async ({
   browser,
   baseURL,
@@ -257,8 +384,16 @@ test('static content, service routes and full images work without JavaScript', a
     await page.locator('a[data-category]').first().click();
     await expect(page).toHaveURL(/\.webp$/);
     await page.goBack();
-    for (const slug of ['murales-corporativos', 'murales-residenciales']) {
-      await page.locator('a[href="/servicios/' + slug + '/"]').click();
+    await page.locator('.grid figcaption a').first().click();
+    await expect(page.locator('h1')).toHaveText(projects[0].caption);
+    await page.locator('.actions a[href="/cotizar-mural/"]').click();
+    await page.locator('summary').last().click();
+    await expect(page.locator('details[open] p')).toBeVisible();
+    await page.goto('/');
+    for (const slug of serviceSlugs) {
+      await page
+        .locator('#servicios a[href="/servicios/' + slug + '/"]')
+        .click();
       await expect(page.locator('h1')).toBeVisible();
       await expect(page.locator('#contacto a[href^="tel:"]')).toBeVisible();
       await page.locator('article a[href="/#servicios"]').click();

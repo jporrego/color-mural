@@ -17,7 +17,9 @@ import Icon from './Icon.astro';
   </button>
   <figure>
     <div class="photo"></div>
-    <figcaption aria-live="polite"></figcaption>
+    <figcaption aria-live="polite">
+      <span></span> <a>Ver proyecto ↗</a>
+    </figcaption>
   </figure>
   <button type="button" class="icon-button next" aria-label="Imagen siguiente">
     <Icon name="next" />
@@ -70,6 +72,13 @@ import Icon from './Icon.astro';
     max-width: 55rem;
     margin-inline: auto;
   }
+  figcaption a {
+    display: inline-block;
+    padding: 0.4rem;
+    color: #b9ccff;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
   @media (max-width: 42rem) {
     dialog[open] {
       grid-template-columns: 1fr 1fr;
@@ -83,7 +92,7 @@ import Icon from './Icon.astro';
       max-width: 100%;
     }
     .photo :global(img) {
-      max-height: calc(100dvh - 15rem);
+      max-height: max(6rem, calc(100dvh - 18rem));
     }
     .previous {
       justify-self: end;

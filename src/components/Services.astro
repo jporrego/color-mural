@@ -1,27 +1,22 @@
 ---
-import { services, processSummary } from '../data/services';
+import { services, servicePath } from '../data/services';
+import { areas, quotePath } from '../data/studio';
 import Icon from './Icon.astro';
 ---
 
 <section id="servicios">
   <div class="wrap narrow">
     <p class="eyebrow">/ Servicios</p>
-    <h2>Muralismo profesional para empresas y espacios residenciales</h2>
+    <h2>Pintura de murales en Santiago y regiones</h2>
     <p class="intro">
-      Combinamos arte y estrategia para transformar oficinas, locales
-      comerciales y hogares, creando piezas únicas que potencian cada lugar.
+      Si buscas un pintor de murales, mira cómo cambia el diseño según el
+      espacio y la distancia desde la que se verá la obra.
     </p>
     <div class="cards">
-      {[...services, processSummary].map((service) => (
+      {services.map((service) => (
         <article>
           <h3>
-            <a
-              href={
-                'slug' in service
-                  ? '/servicios/' + service.slug + '/'
-                  : '#proceso'
-              }
-            >
+            <a href={servicePath(service.slug)}>
               {service.title} <span aria-hidden="true">↗</span>
             </a>
           </h3>
@@ -35,6 +30,15 @@ import Icon from './Icon.astro';
           </ul>
         </article>
       ))}
+    </div>
+    <div class="coverage">
+      <p>
+        Recibimos encargos en {areas}. Para otras comunas y regiones, cuéntanos
+        dónde está el muro y coordinamos la visita.
+      </p>
+      <a href={quotePath}>
+        Cómo cotizar un mural <span aria-hidden="true">↗</span>
+      </a>
     </div>
   </div>
 </section>
@@ -64,6 +68,22 @@ import Icon from './Icon.astro';
     margin-top: 1rem;
     font-size: 1.125rem;
     color: #ffffffda;
+  }
+  .coverage {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.5rem;
+    justify-content: space-between;
+    margin-top: 2rem;
+  }
+  .coverage p {
+    max-width: 44rem;
+    color: #fffc;
+  }
+  .coverage a {
+    font-weight: 600;
+    color: #a4baff;
   }
   .cards {
     margin-top: 2.5rem;

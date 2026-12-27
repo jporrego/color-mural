@@ -3,34 +3,60 @@ import type { InferGetStaticPropsType } from 'astro';
 import Site from '../../layouts/Site.astro';
 import Photo from '../../components/Photo.astro';
 import Contact from '../../components/Contact.astro';
-import { services } from '../../data/services';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import RelatedProjects from '../../components/RelatedProjects.astro';
+import QuoteLinks from '../../components/QuoteLinks.astro';
+import { services, servicePath } from '../../data/services';
+import { portfolio, projectPath, selectProjects } from '../../data/portfolio';
+import '../../styles/detail.css';
 
-export function getStaticPaths() {
+export async function getStaticPaths() {
+  const all = await portfolio();
   return services.map((service) => ({
     params: { slug: service.slug },
-    props: { service },
+    props: {
+      service,
+      feature: selectProjects(all, [service.feature])[0],
+      related: selectProjects(all, service.projects),
+    },
   }));
 }
 type Props = InferGetStaticPropsType<typeof getStaticPaths>;
-const { service } = Astro.props;
+const { service, feature, related } = Astro.props;
+const { photo, alt } = feature.data;
 ---
 
 <Site
-  title={service.title + ' en Chile | Color Mural'}
+  title={service.seoTitle + ' | Color Mural'}
   description={service.description}
-  {service}
+  page={{
+    type: 'Service',
+    name: service.headline,
+    photo,
+    alt,
+    projectId: feature.id,
+  }}
 >
-  <article class="wrap narrow">
-    <a href="/#servicios">← Servicios</a>
-    <h1>{service.title}</h1>
-    <div class="columns">
-      <Photo
-        src={service.photo}
-        alt={service.alt}
-        sizes="(min-width: 72rem) 512px, (min-width: 50rem) calc(50vw - 4rem), (min-width: 48rem) calc(100vw - 5rem), calc(100vw - 3rem)"
-        widths={[400, 640, 960, 1280]}
-        priority
-      />
+  <article class="wrap narrow detail">
+    <Breadcrumbs current={service.title} />
+    <h1>{service.headline}</h1>
+    <p class="lead">{service.introduction}</p>
+    <div class="columns prose">
+      <figure>
+        <Photo
+          src={photo}
+          alt={alt}
+          sizes="(min-width: 72rem) 512px, (min-width: 50rem) calc(50vw - 4rem), (min-width: 48rem) calc(100vw - 5rem), calc(100vw - 3rem)"
+          widths={[400, 640, 960, 1280]}
+          priority
+        />
+        <figcaption>
+          <a href={projectPath(feature.id)}>
+            Ver proyecto · {feature.data.title}{' '}
+            <span aria-hidden="true">↗</span>
+          </a>
+        </figcaption>
+      </figure>
       <div>
         <h2>{service.heading}</h2>
         {service.body.map((text) => (
@@ -38,55 +64,75 @@ const { service } = Astro.props;
         ))}
       </div>
     </div>
-    <div class="brief">
+    <section class="planning prose">
+      <h2>{service.planning}</h2>
+      <ol>
+        {service.steps.map((item, idx) => (
+          <li>
+            <span aria-hidden="true">0{idx + 1}</span>
+            {item}
+          </li>
+        ))}
+      </ol>
+    </section>
+    <section class="panel prose">
       <h2>¿Qué necesitas para cotizar?</h2>
       <p>{service.brief}</p>
-      <a href="/#proceso">
-        Conoce el proceso, desde la visita hasta la entrega →
+      <QuoteLinks />
+    </section>
+    <RelatedProjects projects={related} heading="Otros proyectos del estudio" />
+    <nav aria-label="Otros servicios">
+      <a href="/#servicios">← Todos los servicios</a>
+      <a href={servicePath(service.next)}>
+        {service.nextLabel} <span aria-hidden="true">↗</span>
       </a>
-    </div>
+    </nav>
   </article>
   <Contact />
 </Site>
 <style>
-  article {
-    padding-block: 9rem 6rem;
+  figcaption {
+    margin-top: 0.75rem;
   }
-  h1 {
-    font-size: clamp(2.25rem, 6vw, 4.5rem);
-    margin: 1rem 0 3rem;
-    overflow-wrap: anywhere;
+  figcaption a,
+  nav a {
+    color: #afc4ff;
+    text-underline-offset: 0.25em;
   }
-  .columns {
-    display: grid;
-    align-items: center;
-    gap: 2rem;
-  }
-  article :global(img) {
-    border-radius: 0.75rem;
-  }
-  h2 {
-    font-size: clamp(1.5rem, 2.5vw, 2rem);
-  }
-  p {
-    margin-block: 1rem;
-    color: #fffd;
-    font-size: 1.125rem;
-    line-height: 1.6;
-  }
-  .brief {
-    max-width: 42rem;
-    margin: 4rem auto 0;
-  }
-  a {
-    color: #a4baff;
+  figcaption a:hover,
+  nav a:hover {
     text-decoration: underline;
-    text-underline-offset: 0.25rem;
+  }
+  .planning {
+    margin-block: clamp(3rem, 6vw, 5rem);
+  }
+  ol {
+    display: grid;
+    gap: 1.5rem;
+    margin-top: 2rem;
+  }
+  li {
+    border-top: 1px solid #fff3;
+    padding-top: 1rem;
+  }
+  li span {
+    display: block;
+    color: #a4baff;
+    font-weight: 600;
+    font-size: 0.95rem;
+    margin-bottom: 0.5rem;
+  }
+  nav {
+    display: flex;
+    gap: 1rem;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    margin-top: 3rem;
   }
   @media (min-width: 50rem) {
-    .columns {
-      grid-template-columns: 1fr 1fr;
-      gap: 3rem;
+    ol {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
     }
   }
 </style>

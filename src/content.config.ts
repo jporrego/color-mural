@@ -10,6 +10,18 @@ const projects = defineCollection({
       alt: z.string().min(1),
       category: z.enum(['Interiores', 'Exteriores']),
       order: z.number().int().positive(),
+      title: z.string().min(1),
+      caption: z.string().min(1),
+      service: z.enum([
+        'murales-corporativos',
+        'murales-residenciales',
+        'murales-para-fachadas',
+      ]),
+      description: z.string().min(1),
+      detail: z.string().min(1),
+      question: z.string().min(1),
+      advice: z.string().min(1),
+      related: z.tuple([z.string(), z.string()]),
     }),
 });
 
