@@ -346,12 +346,28 @@ test('narrow phones and tablets fit the gallery, guide and detail layouts', asyn
   ]) {
     await page.goto(path);
     await page.evaluate(() => document.fonts.ready);
-    for (const width of [320, 375, 640, 768, 832, 1104, 1366]) {
+    for (const width of [320, 375, 390, 640, 768, 832, 1104, 1366]) {
       await page.setViewportSize({ width, height: 800 });
       expect(
         await page.evaluate(() => document.documentElement.scrollWidth),
         path + ' at ' + width
       ).toBeLessThanOrEqual(width);
+      if (path === '/' && width < 1024) {
+        const aligned = await page
+          .locator('#proyectos .tile')
+          .evaluateAll((tiles) => {
+            const boxes = tiles.map((tile) => tile.getBoundingClientRect());
+            return boxes.every(
+              (box, i) =>
+                i === 0 ||
+                box.left <= boxes[i - 1].left ||
+                Math.abs(box.top - boxes[i - 1].top) < 1
+            );
+          });
+        expect(aligned, 'Gallery rows with wrapped captions at ' + width).toBe(
+          true
+        );
+      }
     }
   }
 });

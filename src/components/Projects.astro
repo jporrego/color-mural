@@ -101,7 +101,6 @@ const projects = await portfolio();
   .grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    align-items: center;
     gap: 0.5rem;
     grid-auto-flow: dense;
   }
@@ -166,6 +165,10 @@ const projects = await portfolio();
     }
   }
   @media (min-width: 64rem) {
+    /* Only desktop rows share space with the taller portrait video. */
+    .grid {
+      align-items: center;
+    }
     .feature {
       grid-column: 2;
       margin-block: 3rem;
