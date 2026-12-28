@@ -78,7 +78,7 @@ test('canonical and sitemap URLs match static pages, including service pages', (
       );
       assert.equal(
         schema['@type'],
-        project && !project.processOf
+        project && !project.view
           ? 'VisualArtwork'
           : canonical.includes('/servicios/')
             ? 'Service'
@@ -91,19 +91,26 @@ test('canonical and sitemap URLs match static pages, including service pages', (
   assert.equal(descriptions.size, expected.size);
 });
 
-test('process photos link both ways and describe the same artwork', () => {
-  const processes = portfolio.filter((p) => p.processOf);
-  assert.ok(processes.length);
-  for (const p of processes) {
-    const mural = portfolio.find((entry) => entry.id === p.processOf);
-    assert.ok(mural && !mural.processOf);
-    const processPath = '/proyectos/' + p.id + '/';
+test('additional views link both ways and describe the same artwork', () => {
+  const views = portfolio.filter((p) => p.view);
+  for (const [id, parent] of [
+    ['hojas', 'flores'],
+    ['pintura-compartida', 'fachada-comercial'],
+  ]) {
+    assert.equal(views.find((p) => p.id === id)?.view.mural, parent);
+  }
+  for (const p of views) {
+    const mural = portfolio.find((entry) => entry.id === p.view.mural);
+    assert.ok(mural && !mural.view);
+    assert.ok(!p.related.includes(mural.id) && !mural.related.includes(p.id));
+    const viewPath = '/proyectos/' + p.id + '/';
     const muralPath = '/proyectos/' + mural.id + '/';
-    const html = read(processPath + 'index.html');
+    const html = read(viewPath + 'index.html');
+    const main = read(muralPath + 'index.html');
     assert.ok(html.includes('href="' + muralPath + '"'));
-    assert.ok(
-      read(muralPath + 'index.html').includes('href="' + processPath + '"')
-    );
+    assert.ok(html.includes(p.view.toMural));
+    assert.ok(main.includes('href="' + viewPath + '"'));
+    assert.ok(main.includes(p.view.fromMural));
     const page = JSON.parse(
       html.match(/<script type="application\/ld\+json">(.+?)<\/script>/s)[1]
     );

@@ -72,22 +72,27 @@
     "detail": "Desde la vereda de enfrente se distinguen primero las grandes manchas violetas, rojas y amarillas. Al caminar junto al muro aparecen los pliegues de cada pétalo. Las hojas cambian de dirección a lo largo del recorrido y unen los grupos de flores, incluso donde los troncos interrumpen la vista.",
     "question": "¿Cómo planificar un mural en un cierre largo?",
     "advice": "Mándanos una panorámica desde enfrente y varias fotos de cerca. Señala portones, árboles y cambios en el muro. Con esas referencias podemos repartir los motivos para que cada tramo tenga un punto de interés y el conjunto conserve continuidad.",
-    "related": ["hojas", "fachada-comercial"]
+    "related": ["fachada-ilustrada", "fachada-comercial"]
   },
   {
     "id": "hojas",
     "order": 6,
     "category": "Exteriores",
     "photo": "../assets/portfolio/6.webp",
-    "alt": "Hojas tropicales y flores amarillas en un muro urbano al atardecer",
-    "title": "Jardín tropical",
-    "caption": "Hojas tropicales y flores en un muro exterior",
+    "alt": "Hojas tropicales y flores amarillas y azules en el mural de Banco Santander al atardecer en Santiago",
+    "title": "Jardín tropical — Banco Santander",
+    "caption": "Jardín tropical en el mural de Banco Santander",
     "service": "murales-para-fachadas",
-    "description": "Las hojas se superponen como capas de un jardín. Sobre el fondo verde, el rojo y el amarillo marcan distintos tramos del mural al atardecer.",
-    "detail": "En un extremo, los cortes profundos de una hoja dejan ver el color que hay detrás. Hacia el centro, las nervaduras oscuras de las palmeras se cruzan con flores redondas. El contraste entre siluetas recortadas y formas abiertas mantiene el ritmo del muro aun cuando baja la luz.",
+    "description": "Jardín tropical es parte de «Flores en la calle», el mural que pintamos para Banco Santander en Santiago. Esta vista muestra el muro al atardecer.",
+    "detail": "En la esquina, una flor roja se abre en abanico. Más adelante, entre los recortes de una hoja verde oscura, se asoma el fondo claro del muro. Al bajar la luz, las flores amarillas y azules todavía se distinguen desde la vereda de enfrente.",
     "question": "¿Cómo cambia un mural exterior a lo largo del día?",
     "advice": "Fotografía el mismo tramo por la mañana y por la tarde. Las sombras de edificios y árboles pueden hacer que dos verdes se vean muy parecidos. Revisar esas imágenes ayuda a elegir los contrastes y a decidir dónde conviene poner los colores más luminosos.",
-    "related": ["flores", "balcon"]
+    "view": {
+      "mural": "flores",
+      "fromMural": "Ver Jardín tropical, otra vista del mismo mural",
+      "toMural": "Ver Flores en la calle y cómo lo pintamos"
+    },
+    "related": ["fachada-ilustrada", "balcon"]
   },
   {
     "id": "paisaje-volcan",
@@ -177,7 +182,11 @@
     "detail": "Al lado del macetero, la niña repasa una línea roja con el pincel. Un poco más arriba, otra persona pinta de verde. Los contornos violetas dividen el dibujo en zonas que se pueden pintar al mismo tiempo y a distintas alturas.",
     "question": "¿Cómo se organiza un diseño con varias personas?",
     "advice": "Cuéntanos quiénes participarían, cuántas personas son y qué parte del dibujo les gustaría pintar. Con esos datos podemos evaluar cómo dividir el motivo en zonas, qué detalles requieren más tiempo y qué etapas conviene reservar al equipo de muralistas.",
-    "processOf": "fachada-comercial",
+    "view": {
+      "mural": "fachada-comercial",
+      "fromMural": "Ver cómo pintamos este mural en equipo",
+      "toMural": "Ver el mural completo"
+    },
     "related": ["fachada-ilustrada", "geometria"]
   },
   {

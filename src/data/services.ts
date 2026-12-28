@@ -91,7 +91,7 @@ export const services = [
     ],
     brief:
       'Envíanos la comuna, las fotos, el ancho y alto aproximados y una idea de lo que te gustaría comunicar. Si tienes una fecha de apertura o un evento, inclúyelo para evaluar el calendario.',
-    projects: ['hojas', 'fachada-ilustrada', 'fachada-comercial'],
+    projects: ['geometria', 'fachada-ilustrada', 'fachada-comercial'],
     next: 'murales-corporativos',
     nextLabel: 'Conocer el trabajo para empresas y oficinas',
   },

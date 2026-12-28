@@ -21,7 +21,13 @@ const projects = defineCollection({
       detail: z.string().min(1),
       question: z.string().min(1),
       advice: z.string().min(1),
-      processOf: reference('projects').optional(),
+      view: z
+        .object({
+          mural: reference('projects'),
+          fromMural: z.string().min(1),
+          toMural: z.string().min(1),
+        })
+        .optional(),
       related: z.tuple([z.string(), z.string()]),
     }),
 });

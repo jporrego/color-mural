@@ -22,14 +22,19 @@ export async function getStaticPaths() {
       id,
       project: data,
       related: selectProjects(all, data.related),
-      processId: all.find((p) => p.data.processOf?.id === id)?.id,
+      views: data.view
+        ? [{ id: data.view.mural.id, label: data.view.toMural }]
+        : all.flatMap((p) =>
+            p.data.view?.mural.id === id
+              ? [{ id: p.id, label: p.data.view.fromMural }]
+              : []
+          ),
     },
   }));
 }
 type Props = InferGetStaticPropsType<typeof getStaticPaths>;
-const { id, project, related, processId } = Astro.props;
-const muralId = project.processOf?.id;
-const otherView = muralId ?? processId;
+const { id, project, related, views } = Astro.props;
+const muralId = project.view?.mural.id;
 const { photo, alt, caption, description } = project;
 const service = findService(project.service);
 const stages = [
@@ -95,16 +100,13 @@ const stages = [
         <h1>{caption}</h1>
         <p class="intro">{description}</p>
         <p>{project.detail}</p>
-        {otherView && (
+        {views.map((view) => (
           <p>
-            <a href={projectPath(otherView)}>
-              {muralId
-                ? 'Ver el mural completo'
-                : 'Ver cómo pintamos este mural en equipo'}{' '}
-              <span aria-hidden="true">↗</span>
+            <a href={projectPath(view.id)}>
+              {view.label} <span aria-hidden="true">↗</span>
             </a>
           </p>
-        )}
+        ))}
         <p>
           <a href={servicePath(service.slug)}>
             {service.title} <span aria-hidden="true">↗</span>
