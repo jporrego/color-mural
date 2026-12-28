@@ -1,4 +1,4 @@
-import { defineCollection } from 'astro:content';
+import { defineCollection, reference } from 'astro:content';
 import { file } from 'astro/loaders';
 import { z } from 'astro/zod';
 
@@ -21,6 +21,7 @@ const projects = defineCollection({
       detail: z.string().min(1),
       question: z.string().min(1),
       advice: z.string().min(1),
+      processOf: reference('projects').optional(),
       related: z.tuple([z.string(), z.string()]),
     }),
 });

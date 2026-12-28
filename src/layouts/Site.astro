@@ -18,16 +18,17 @@ interface Props {
     photo: ImageMetadata;
     alt: string;
     projectId?: string;
+    artwork?: string;
   };
   noindex?: boolean;
 }
 const { title, description, page, noindex = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const socialId =
-  page?.type === 'VisualArtwork'
-    ? page.projectId
-    : page?.type === 'WebPage'
-      ? 'cotizar-mural'
+  page?.type === 'WebPage'
+    ? (page.projectId ?? 'cotizar-mural')
+    : page?.type === 'VisualArtwork'
+      ? page.projectId
       : undefined;
 const preview = socialId
   ? { src: '/images/social/' + socialId + '.jpg' }
@@ -73,7 +74,16 @@ const schema = {
           ? { serviceType: page.name, areaServed: coverage, provider: business }
           : page.type === 'VisualArtwork'
             ? { artform: 'Pintura mural', creator: business }
-            : { inLanguage: 'es-CL', publisher: business }),
+            : {
+                inLanguage: 'es-CL',
+                publisher: business,
+                about: page.artwork
+                  ? {
+                      '@type': 'VisualArtwork',
+                      url: new URL(page.artwork, Astro.site),
+                    }
+                  : undefined,
+              }),
       }
     : business),
 };

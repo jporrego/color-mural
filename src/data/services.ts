@@ -12,11 +12,11 @@ export const services = [
     description:
       'Murales corporativos por encargo en Santiago y regiones. Explora proyectos para oficinas, cafeterías y locales, y prepara la cotización de tu empresa.',
     introduction:
-      '¿Qué debería recordar alguien al salir de tu local? En Color Mural pintamos murales corporativos en Santiago y regiones. Partimos de un detalle que tu equipo reconoce, desde la planta que da origen a un producto hasta una escena del trabajo diario.',
+      '¿Qué te gustaría que la gente recordara de tu empresa? En Color Mural pintamos murales corporativos en Santiago y regiones. Partimos de un detalle que tu equipo reconoce, desde la planta que da origen a un producto hasta una escena del trabajo diario.',
     feature: 'fachada-comercial',
     heading: 'Del primer vistazo a la conversación',
     body: [
-      'En este local la fachada se convirtió en una casa ilustrada. Desde la vereda de enfrente se distinguen los ambientes por sus colores. Al acercarse a la puerta aparecen los objetos de las repisas. Es una forma de presentar lo que ocurre dentro antes de entrar.',
+      'En un proyecto de Socovesa llevamos el interior de un departamento a la calle. Pintamos un living y una cocina en el cierre exterior del edificio. Entre ambos ambientes, la puerta y los globos de diálogo invitan a conocer los departamentos piloto.',
       'En una oficina cambia el punto de vista. Para una recepción probamos el diseño desde la entrada. Si el mural va detrás de una mesa, revisamos qué queda visible al sentarse y cómo se ve en una videollamada.',
     ],
     planning: 'Cómo coordinar el mural con tu equipo',
@@ -80,8 +80,8 @@ export const services = [
     feature: 'flores',
     heading: 'Un diseño que se descubre al caminar',
     body: [
-      'En el mural floral de la foto, los grupos de pétalos se reconocen desde lejos. Al acercarse aparecen las nervaduras y los cambios de tono. El fondo verde mantiene la continuidad a lo largo de la cuadra aunque haya árboles entre la vereda y el muro.',
-      'Para un local comercial, la ubicación de la entrada y del letrero puede definir el dibujo. Si hay cortinas metálicas o portones, nos ayuda verlos abiertos y cerrados antes de proponer una composición.',
+      'En el mural que pintamos para Banco Santander en Santiago, las flores se reconocen desde lejos. Al acercarse aparecen las nervaduras y los cambios de tono. El fondo verde mantiene la continuidad a lo largo de la cuadra aunque haya árboles entre la vereda y el muro.',
+      'En la fachada que pintamos para Banco de Chile, dos figuras se distinguen desde la vereda de enfrente. De cerca se descubren los corazones, estrellas y objetos que las rodean. Para elegir el tamaño de cada detalle, primero miramos el muro desde los lugares por donde pasa la gente.',
     ],
     planning: 'Cómo preparar una visita a terreno',
     steps: [

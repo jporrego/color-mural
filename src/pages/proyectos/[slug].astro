@@ -6,7 +6,7 @@ import Contact from '../../components/Contact.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import RelatedProjects from '../../components/RelatedProjects.astro';
 import QuoteLinks from '../../components/QuoteLinks.astro';
-import { portfolio, selectProjects } from '../../data/portfolio';
+import { portfolio, projectPath, selectProjects } from '../../data/portfolio';
 import { imagePath } from '../../data/portfolio-images';
 import { findService, servicePath } from '../../data/services';
 import visit from '../../assets/process/visit.webp';
@@ -18,11 +18,18 @@ export async function getStaticPaths() {
   const all = await portfolio();
   return all.map(({ id, data }) => ({
     params: { slug: id },
-    props: { id, project: data, related: selectProjects(all, data.related) },
+    props: {
+      id,
+      project: data,
+      related: selectProjects(all, data.related),
+      processId: all.find((p) => p.data.processOf?.id === id)?.id,
+    },
   }));
 }
 type Props = InferGetStaticPropsType<typeof getStaticPaths>;
-const { id, project, related } = Astro.props;
+const { id, project, related, processId } = Astro.props;
+const muralId = project.processOf?.id;
+const otherView = muralId ?? processId;
 const { photo, alt, caption, description } = project;
 const service = findService(project.service);
 const stages = [
@@ -47,7 +54,14 @@ const stages = [
 <Site
   title={caption + ' | Color Mural'}
   description={description}
-  page={{ type: 'VisualArtwork', name: caption, photo, alt, projectId: id }}
+  page={{
+    type: muralId ? 'WebPage' : 'VisualArtwork',
+    name: caption,
+    photo,
+    alt,
+    projectId: id,
+    artwork: muralId && projectPath(muralId),
+  }}
 >
   <article class="wrap narrow detail">
     <Breadcrumbs
@@ -81,6 +95,16 @@ const stages = [
         <h1>{caption}</h1>
         <p class="intro">{description}</p>
         <p>{project.detail}</p>
+        {otherView && (
+          <p>
+            <a href={projectPath(otherView)}>
+              {muralId
+                ? 'Ver el mural completo'
+                : 'Ver cómo pintamos este mural en equipo'}{' '}
+              <span aria-hidden="true">↗</span>
+            </a>
+          </p>
+        )}
         <p>
           <a href={servicePath(service.slug)}>
             {service.title} <span aria-hidden="true">↗</span>

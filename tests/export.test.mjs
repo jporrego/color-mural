@@ -7,6 +7,7 @@ import sharp from 'sharp';
 
 const read = (path) => readFileSync(join('out', path), 'utf8');
 const home = read('index.html');
+const portfolio = JSON.parse(readFileSync('src/content/projects.json', 'utf8'));
 const site = 'https://colormural.cl';
 const pages = readdirSync('out', { recursive: true }).filter((name) =>
   name.endsWith('.html')
@@ -72,9 +73,12 @@ test('canonical and sitemap URLs match static pages, including service pages', (
         assert.equal(crumb.position, i + 1);
         assert.ok(urls.has(crumb.item));
       }
+      const project = portfolio.find(
+        (p) => canonical === site + '/proyectos/' + p.id + '/'
+      );
       assert.equal(
         schema['@type'],
-        canonical.includes('/proyectos/')
+        project && !project.processOf
           ? 'VisualArtwork'
           : canonical.includes('/servicios/')
             ? 'Service'
@@ -87,10 +91,40 @@ test('canonical and sitemap URLs match static pages, including service pages', (
   assert.equal(descriptions.size, expected.size);
 });
 
+test('process photos link both ways and describe the same artwork', () => {
+  const processes = portfolio.filter((p) => p.processOf);
+  assert.ok(processes.length);
+  for (const p of processes) {
+    const mural = portfolio.find((entry) => entry.id === p.processOf);
+    assert.ok(mural && !mural.processOf);
+    const processPath = '/proyectos/' + p.id + '/';
+    const muralPath = '/proyectos/' + mural.id + '/';
+    const html = read(processPath + 'index.html');
+    assert.ok(html.includes('href="' + muralPath + '"'));
+    assert.ok(
+      read(muralPath + 'index.html').includes('href="' + processPath + '"')
+    );
+    const page = JSON.parse(
+      html.match(/<script type="application\/ld\+json">(.+?)<\/script>/s)[1]
+    );
+    assert.equal(page['@type'], 'WebPage');
+    assert.deepEqual(page.about, {
+      '@type': 'VisualArtwork',
+      url: site + muralPath,
+    });
+    assert.ok(
+      html.includes(
+        'property="og:image" content="' +
+          site +
+          '/images/social/' +
+          p.id +
+          '.jpg"'
+      )
+    );
+  }
+});
+
 test('all portfolio pages are reachable and use stable, crawlable image URLs', () => {
-  const projects = JSON.parse(
-    readFileSync('src/content/projects.json', 'utf8')
-  );
   const xml = read('sitemap.xml');
   const seen = new Set(['/']);
   for (const path of seen) {
@@ -120,7 +154,7 @@ test('all portfolio pages are reachable and use stable, crawlable image URLs', (
       );
     }
   }
-  for (const p of projects) {
+  for (const p of portfolio) {
     const url = site + '/proyectos/' + p.id + '/';
     const image = '/images/murales/' + p.id + '.webp';
     assert.ok(urls.has(url));
@@ -137,9 +171,6 @@ test('all portfolio pages are reachable and use stable, crawlable image URLs', (
 });
 
 test('all historical portfolio URLs resolve in one permanent hop to matching WebPs', async () => {
-  const projects = JSON.parse(
-    readFileSync('src/content/projects.json', 'utf8')
-  );
   const expected = new Map();
   const legacy = [
     'laguna-andina',
@@ -165,7 +196,7 @@ test('all historical portfolio URLs resolve in one permanent hop to matching Web
     const photo =
       key === '5-crop'
         ? '../assets/portfolio/5-crop.webp'
-        : projects.find((p) => p.id === id).photo;
+        : portfolio.find((p) => p.id === id).photo;
     const original = await sharp(join('src/content', photo)).metadata();
     for (const size of [320, 640, 960, 1280, 1920]) {
       expected.set('/images/portfolio/' + key + '-' + size + '.webp', {
