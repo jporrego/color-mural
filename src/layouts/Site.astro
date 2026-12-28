@@ -4,37 +4,53 @@ import font from '@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.w
 import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
 import Analytics from '../components/Analytics.astro';
-import { phone, studio, whatsapp } from '../data/studio';
+import { phone, studio, coverage } from '../data/studio';
 import { getImage } from 'astro:assets';
+import { imagePath } from '../data/portfolio-images';
 import mural from '../assets/portfolio/5-crop.webp';
 
 interface Props {
   title: string;
   description: string;
-  service?: { title: string; photo: ImageMetadata; alt: string };
+  page?: {
+    type: 'Service' | 'VisualArtwork' | 'WebPage';
+    name: string;
+    photo: ImageMetadata;
+    alt: string;
+    projectId?: string;
+    artwork?: string;
+  };
   noindex?: boolean;
 }
-const { title, description, service, noindex = false } = Astro.props;
+const { title, description, page, noindex = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const preview = await getImage({
-  src: service?.photo ?? mural,
-  width: 1200,
-  height: 630,
-  format: 'jpg',
-  quality: 84,
-});
+const socialId =
+  page?.type === 'WebPage'
+    ? (page.projectId ?? 'cotizar-mural')
+    : page?.type === 'VisualArtwork'
+      ? page.projectId
+      : undefined;
+const preview = socialId
+  ? { src: '/images/social/' + socialId + '.jpg' }
+  : await getImage({
+      src: page?.photo ?? mural,
+      width: 1200,
+      height: 630,
+      format: 'jpg',
+      quality: 84,
+    });
 const image = new URL(preview.src, Astro.site);
 const business = {
-  '@type': 'ProfessionalService',
+  '@type': 'Organization',
   '@id': new URL('/#estudio', Astro.site),
   name: 'Color Mural',
   url: Astro.site,
-  logo: new URL('/images/colormural_icon.svg', Astro.site),
-  image,
+  logo: new URL('/icon.png', Astro.site),
+  image: new URL(imagePath('flores'), Astro.site),
   description:
-    'Muralismo profesional en Chile y Santiago: murales decorativos y corporativos personalizados para empresas, oficinas y hogares.',
-  areaServed: ['Chile', 'Santiago de Chile'],
-  sameAs: [studio.instagram, whatsapp],
+    'Estudio de muralismo en Santiago y regiones. Diseño y pintura de murales por encargo para empresas y hogares.',
+  areaServed: coverage,
+  sameAs: [studio.instagram],
   telephone: phone,
   email: studio.email,
   founder: {
@@ -45,15 +61,29 @@ const business = {
 };
 const schema = {
   '@context': 'https://schema.org',
-  ...(service
+  ...(page
     ? {
-        '@type': 'Service',
-        name: service.title,
-        serviceType: service.title,
+        '@type': page.type,
+        name: page.name,
         description,
         url: canonical,
-        areaServed: 'Chile',
-        provider: business,
+        image: page.projectId
+          ? new URL(imagePath(page.projectId), Astro.site)
+          : image,
+        ...(page.type === 'Service'
+          ? { serviceType: page.name, areaServed: coverage, provider: business }
+          : page.type === 'VisualArtwork'
+            ? { artform: 'Pintura mural', creator: business }
+            : {
+                inLanguage: 'es-CL',
+                publisher: business,
+                about: page.artwork
+                  ? {
+                      '@type': 'VisualArtwork',
+                      url: new URL(page.artwork, Astro.site),
+                    }
+                  : undefined,
+              }),
       }
     : business),
 };
@@ -95,9 +125,7 @@ const schema = {
     <meta property="og:image:height" content="630" />
     <meta
       property="og:image:alt"
-      content={
-        service?.alt ?? 'Mural floral de Color Mural en Santiago de Chile'
-      }
+      content={page?.alt ?? 'Mural floral de Color Mural en Santiago de Chile'}
     />
     <meta name="twitter:card" content="summary_large_image" />
     {!noindex && (
@@ -107,12 +135,26 @@ const schema = {
         set:html={JSON.stringify(schema).replace(/</g, '\\u003c')}
       />
     )}
+    {!page && !noindex && (
+      <script
+        type="application/ld+json"
+        is:inline
+        set:html={JSON.stringify({
+          '@context': 'https://schema.org',
+          '@type': 'WebSite',
+          name: business.name,
+          url: Astro.site,
+          inLanguage: 'es-CL',
+          publisher: { '@id': business['@id'] },
+        })}
+      />
+    )}
   </head>
   <body>
     <a href="#contenido" class="skip">
       Saltar al contenido
     </a>
-    <Navbar />
+    <Navbar hasContact={!noindex} />
     <main id="contenido">
       <slot />
     </main>

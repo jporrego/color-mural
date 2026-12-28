@@ -4,97 +4,219 @@
     "order": 1,
     "category": "Interiores",
     "photo": "../assets/portfolio/1.webp",
-    "alt": "Laguna azul, vicuñas y cumbres nevadas en un mural de paisaje andino"
+    "alt": "Laguna azul, vicuñas y cumbres nevadas en un mural de paisaje andino",
+    "title": "Laguna andina",
+    "caption": "Paisaje andino pintado en un muro interior",
+    "service": "murales-residenciales",
+    "description": "Una laguna azul ocupa casi todo el ancho del muro. En la orilla, las vicuñas dan una medida de la distancia que hay hasta las cumbres nevadas.",
+    "detail": "El reflejo de las montañas alarga el paisaje hacia abajo. En primer plano, las piedras y los pastos tienen bordes definidos y tonos cálidos. Más arriba, las laderas pierden contraste hasta fundirse con el cielo. Esa diferencia hace que la mirada atraviese la habitación y se detenga al otro lado del agua.",
+    "question": "¿A qué altura debería quedar el horizonte?",
+    "advice": "Prueba a marcar la orilla con una cinta de papel y mírala desde el asiento que usas más. Si un respaldo tapa la marca, conviene subir la línea del agua o reservar esa zona para las texturas del suelo. Una foto desde ese punto nos ayuda a situar el paisaje en el boceto.",
+    "related": ["paisaje-volcan", "bosque"]
   },
   {
     "id": "fachada-ilustrada",
     "order": 2,
     "category": "Exteriores",
     "photo": "../assets/portfolio/2.webp",
-    "alt": "Personajes e ilustraciones de colores sobre la fachada blanca de un edificio"
+    "alt": "Mural para Banco de Chile con una mamá y una niña rodeadas de corazones y dibujos bajo la frase «Mamá soy tu FAN»",
+    "title": "Fachada ilustrada — Banco de Chile",
+    "caption": "Mural en fachada para Banco de Chile",
+    "service": "murales-para-fachadas",
+    "description": "En el mural que pintamos para Banco de Chile, una mamá y una niña aparecen rodeadas de pequeños dibujos bajo la frase «Mamá soy tu FAN».",
+    "detail": "Desde la vereda de enfrente se distinguen las dos figuras sobre el fondo blanco del edificio. Al acercarse aparecen los detalles. La mamá sostiene una torta en una mano y un batidor en la otra. Entre los corazones y las estrellas se descubren una cámara, una corona y hasta un televisor.",
+    "question": "¿Cómo reunir muchas ideas en una sola fachada?",
+    "advice": "Separa los elementos que deben reconocerse desde lejos de los que alguien puede descubrir al caminar. Una vista completa del edificio y otra desde la vereda opuesta permiten probar ambos niveles de lectura antes de definir las proporciones.",
+    "related": ["fachada-comercial", "geometria"]
   },
   {
     "id": "geometria",
     "order": 3,
     "category": "Exteriores",
     "photo": "../assets/portfolio/3.webp",
-    "alt": "Formas geométricas de colores en el suelo, los bancos y el techo de un paseo peatonal"
+    "alt": "Figuras geométricas de colores en el pavimento y los asientos de un paseo con cubierta reflectante",
+    "title": "Geometría urbana",
+    "caption": "Pintura geométrica en un paseo peatonal",
+    "service": "murales-corporativos",
+    "description": "Planos de color recorren el pavimento y los asientos de un paseo. La cubierta reflectante devuelve al peatón una segunda vista de la pintura.",
+    "detail": "Una franja naranja atraviesa el primer plano, cambia de dirección al llegar a los bancos y reaparece en el reflejo. El recorrido se arma con esas continuidades. Cada cambio de altura corta las figuras de una manera distinta, de modo que dos personas que se acercan desde extremos opuestos ven composiciones diferentes.",
+    "question": "¿Por dónde empezar a diseñar para un lugar de paso?",
+    "advice": "Dibuja sobre un plano sencillo por dónde entra la gente, dónde se detiene y qué superficies quedan libres. Para estudiar un espacio como este, también sirven fotos a la altura de los ojos desde los dos accesos y desde un asiento.",
+    "related": ["fachada-ilustrada", "olas"]
   },
   {
     "id": "cafeteria",
     "order": 4,
     "category": "Interiores",
     "photo": "../assets/portfolio/4.webp",
-    "alt": "Equipo de una cafetería junto al mural de una planta de café"
+    "alt": "Equipo de Starbucks en Uruguay con delantales verdes frente al mural de un cafeto",
+    "title": "Starbucks, Uruguay",
+    "caption": "Mural de un cafeto en Starbucks, Uruguay",
+    "service": "murales-corporativos",
+    "description": "El equipo de una cafetería Starbucks en Uruguay posa frente al mural de un cafeto pintado entre el ventanal y la entrada del local.",
+    "detail": "El dibujo aprovecha la altura de este muro angosto. El tallo se curva al subir y las hojas se abren por encima de los rostros. Incluso con todo el grupo delante se reconoce la planta y se distinguen los pequeños frutos rojos entre las hojas.",
+    "question": "¿Qué parte del mural quedará visible en las fotos?",
+    "advice": "Pide a una persona que se ubique donde habitualmente se toman las fotos y encuadra desde el otro lado de la barra o la mesa. Esa referencia permite ubicar los detalles principales sin que los tapen las personas ni los muebles.",
+    "related": ["local", "olas"]
   },
   {
     "id": "flores",
     "order": 5,
     "category": "Exteriores",
     "photo": "../assets/portfolio/5.webp",
-    "alt": "Flores de gran formato pintadas a lo largo de un muro junto a la calle"
+    "alt": "Flores violetas, rojas y amarillas en el mural para Banco Santander junto a una vereda de Santiago",
+    "title": "Flores en la calle — Banco Santander",
+    "caption": "Mural de flores para Banco Santander en Santiago",
+    "service": "murales-para-fachadas",
+    "description": "Para Banco Santander pintamos flores de gran formato a lo largo de un muro de Santiago. El fondo verde une la composición entre los árboles de la vereda.",
+    "detail": "Desde la vereda de enfrente se distinguen primero las grandes manchas violetas, rojas y amarillas. Al caminar junto al muro aparecen los pliegues de cada pétalo. Las hojas cambian de dirección a lo largo del recorrido y unen los grupos de flores, incluso donde los troncos interrumpen la vista.",
+    "question": "¿Cómo planificar un mural en un cierre largo?",
+    "advice": "Mándanos una panorámica desde enfrente y varias fotos de cerca. Señala portones, árboles y cambios en el muro. Con esas referencias podemos repartir los motivos para que cada tramo tenga un punto de interés y el conjunto conserve continuidad.",
+    "related": ["fachada-ilustrada", "fachada-comercial"]
   },
   {
     "id": "hojas",
     "order": 6,
     "category": "Exteriores",
     "photo": "../assets/portfolio/6.webp",
-    "alt": "Hojas tropicales y flores amarillas en un muro urbano al atardecer"
+    "alt": "Hojas tropicales y flores amarillas y azules en el mural de Banco Santander al atardecer en Santiago",
+    "title": "Jardín tropical — Banco Santander",
+    "caption": "Jardín tropical en el mural de Banco Santander",
+    "service": "murales-para-fachadas",
+    "description": "Jardín tropical es parte de «Flores en la calle», el mural que pintamos para Banco Santander en Santiago. Esta vista muestra el muro al atardecer.",
+    "detail": "En la esquina, una flor roja se abre en abanico. Más adelante, entre los recortes de una hoja verde oscura, se asoma el fondo claro del muro. Al bajar la luz, las flores amarillas y azules todavía se distinguen desde la vereda de enfrente.",
+    "question": "¿Cómo cambia un mural exterior a lo largo del día?",
+    "advice": "Fotografía el mismo tramo por la mañana y por la tarde. Las sombras de edificios y árboles pueden hacer que dos verdes se vean muy parecidos. Revisar esas imágenes ayuda a elegir los contrastes y a decidir dónde conviene poner los colores más luminosos.",
+    "view": {
+      "mural": "flores",
+      "fromMural": "Ver Jardín tropical, otra vista del mismo mural",
+      "toMural": "Ver Flores en la calle y cómo lo pintamos"
+    },
+    "related": ["fachada-ilustrada", "balcon"]
   },
   {
     "id": "paisaje-volcan",
     "order": 7,
     "category": "Interiores",
     "photo": "../assets/portfolio/im1.jpg",
-    "alt": "Volcán nevado, lago y bosque otoñal pintados en un muro interior"
+    "alt": "Volcán nevado, lago y bosque otoñal pintados en un muro interior",
+    "title": "Volcán y lago",
+    "caption": "Mural de un volcán y un lago en otoño",
+    "service": "murales-residenciales",
+    "description": "Un volcán nevado se alza sobre un lago azul. El borde del paisaje deja un margen del muro original, como una ventana abierta en la habitación.",
+    "detail": "El bosque de tonos cobrizos cruza el primer plano en diagonal y deja un espacio para el lago. La cumbre se ve por encima de las lomas verdes, con una franja de cielo que la separa del borde superior. La luz de la habitación cae sobre la pared libre y enmarca la pintura.",
+    "question": "¿Conviene pintar la pared completa o dejar un margen?",
+    "advice": "Si quieres conservar el color de la habitación, marca las cuatro esquinas del paisaje con cinta. Mira el rectángulo desde la entrada y desde el lugar de descanso. Para probar otra escala basta con desplazar las marcas antes de preparar el boceto.",
+    "related": ["laguna-andina", "bosque"]
   },
   {
     "id": "bosque",
     "order": 8,
     "category": "Interiores",
     "photo": "../assets/portfolio/im2.jpg",
-    "alt": "Mural de bosque con árboles y helechos que enmarcan un lago"
+    "alt": "Mural de bosque con árboles y helechos que enmarcan un lago",
+    "title": "Bosque y lago",
+    "caption": "Un mural de bosque para un espacio interior",
+    "service": "murales-residenciales",
+    "description": "Los árboles de este mural enmarcan una vista del lago. La luz que se abre entre los troncos guía la mirada desde el interior hacia el paisaje.",
+    "detail": "Los helechos cubren la base de la pintura y se prolongan por debajo de los árboles. A cada lado, los troncos más oscuros sostienen el encuadre. En el centro, la bruma suaviza los bordes de las montañas y abre una salida visual entre las ramas. El muro conserva una franja libre junto al piso.",
+    "question": "¿Se puede diseñar el bosque alrededor de un mueble?",
+    "advice": "Sí. Si frente al muro va una cama o un sillón, envíanos su altura y una foto de su posición. Podemos dejar las formas más pequeñas a los lados y ubicar el claro del bosque en el espacio que queda visible sobre el respaldo.",
+    "related": ["paisaje-volcan", "balcon"]
   },
   {
     "id": "balcon",
     "order": 9,
     "category": "Exteriores",
     "photo": "../assets/portfolio/7.webp",
-    "alt": "Casitas de pájaros y vegetación pintadas en el muro de un balcón"
+    "alt": "Casitas de pájaros y vegetación pintadas en el muro de un balcón",
+    "title": "Balcón",
+    "caption": "Pintura decorativa en el muro de un balcón",
+    "service": "murales-residenciales",
+    "description": "Cuatro casitas de pájaros se asoman entre el follaje de un balcón. La pintura aprovecha el muro del fondo sin ocupar espacio en el piso.",
+    "detail": "La baranda divide la vista en dos. Arriba, los techos de colores se recortan contra un fondo oscuro. Abajo, un sendero de tonos cálidos conduce hacia la vegetación. La forma vertical del muro permite reunir esas dos escenas en el extremo de un balcón angosto.",
+    "question": "¿Qué necesitamos ver para diseñar un mural de terraza?",
+    "advice": "Una foto desde el living muestra qué parte del muro se alcanza a ver a través del ventanal. Otra desde el balcón permite revisar la baranda, las macetas y la exposición al sol. Indica también si el edificio tiene restricciones para intervenir los muros exteriores.",
+    "related": ["bosque", "hojas"]
   },
   {
     "id": "escultura",
     "order": 10,
     "category": "Interiores",
     "photo": "../assets/portfolio/8.webp",
-    "alt": "Pintura en trampantojo de una escultura clásica sobre un pedestal"
+    "alt": "Pintura en trampantojo de una escultura clásica sobre un pedestal",
+    "title": "Trampantojo",
+    "caption": "Mural en trampantojo de una escultura clásica",
+    "service": "murales-residenciales",
+    "description": "Luces y sombras hacen que una figura pintada parezca descansar sobre un pedestal de piedra. La ilusión de relieve nace sobre una pared plana.",
+    "detail": "El fondo oscuro perfila los bordes claros del cuerpo. Los pliegues de la tela y la sombra que cae bajo la figura le dan volumen. Las líneas del pedestal se apoyan visualmente en la base del muro, mientras los pequeños detalles dorados enlazan la pintura con los tonos cálidos de la habitación.",
+    "question": "¿Desde dónde se debería ver un trampantojo?",
+    "advice": "Elige el lugar desde el que quieres que la ilusión funcione mejor. Puede ser una puerta o un asiento. Una fotografía tomada desde ahí, junto con la ubicación de las ventanas y lámparas, nos orienta para dibujar la perspectiva y la dirección de las sombras.",
+    "related": ["laguna-andina", "paisaje-volcan"]
   },
   {
     "id": "fachada-comercial",
     "order": 11,
     "category": "Exteriores",
     "photo": "../assets/portfolio/9.webp",
-    "alt": "Fachada ilustrada con muebles y objetos de una casa en tonos morados y amarillos"
+    "alt": "Mural de Socovesa con una cocina y una lámpara pintadas a ambos lados del acceso a los departamentos piloto",
+    "title": "Edificio de Socovesa",
+    "caption": "Mural para un edificio de Socovesa",
+    "service": "murales-para-fachadas",
+    "description": "En el cierre exterior de un edificio de departamentos de Socovesa pintamos un living y una cocina. La puerta real quedó entre los dos ambientes.",
+    "detail": "A la izquierda de la entrada, una lámpara de pie se recorta sobre el verde del muro. A la derecha, dos lámparas cuelgan sobre la cocina amarilla. Sobre la puerta, los globos de diálogo invitan a conocer los departamentos piloto.",
+    "question": "¿Cómo integrar el acceso a un edificio en el mural?",
+    "advice": "Mándanos una foto del cierre completo y otra desde la dirección en que llegan las visitas. Marca el acceso, el sentido en que abre la puerta y los letreros que deben quedar visibles. Así podemos ubicar los elementos del dibujo para que la entrada se reconozca desde la vereda.",
+    "related": ["flores", "fachada-ilustrada"]
   },
   {
     "id": "pintura-compartida",
     "order": 12,
     "category": "Exteriores",
     "photo": "../assets/portfolio/10.webp",
-    "alt": "Un muralista acompaña a una niña mientras pinta una casa en un muro"
+    "alt": "Una niña pinta junto a un muralista en la parte baja del mural de Socovesa, al lado de un macetero rojo",
+    "title": "Pintura en equipo — Socovesa",
+    "caption": "Cómo pintamos en equipo el mural de Socovesa",
+    "service": "murales-corporativos",
+    "description": "Una niña pinta junto a un muralista en el cierre de un edificio de departamentos de Socovesa. En esta foto se ve cómo tomó forma un detalle del mural.",
+    "detail": "Al lado del macetero, la niña repasa una línea roja con el pincel. Un poco más arriba, otra persona pinta de verde. Los contornos violetas dividen el dibujo en zonas que se pueden pintar al mismo tiempo y a distintas alturas.",
+    "question": "¿Cómo se organiza un diseño con varias personas?",
+    "advice": "Cuéntanos quiénes participarían, cuántas personas son y qué parte del dibujo les gustaría pintar. Con esos datos podemos evaluar cómo dividir el motivo en zonas, qué detalles requieren más tiempo y qué etapas conviene reservar al equipo de muralistas.",
+    "view": {
+      "mural": "fachada-comercial",
+      "fromMural": "Ver cómo pintamos este mural en equipo",
+      "toMural": "Ver el mural completo"
+    },
+    "related": ["fachada-ilustrada", "geometria"]
   },
   {
     "id": "local",
     "order": 13,
     "category": "Interiores",
     "photo": "../assets/portfolio/11.webp",
-    "alt": "Personaje con sombrero y motivos vegetales sobre el muro violeta de un local"
+    "alt": "Mural de Nomade Bar en Antofagasta con espigas, enredaderas y un hombre con sombrero y una jarra de cerveza",
+    "title": "Nomade Bar, Antofagasta",
+    "caption": "Mural en Nomade Bar, Antofagasta",
+    "service": "murales-corporativos",
+    "description": "En el mural de Nomade Bar en Antofagasta, un personaje con sombrero levanta una jarra de cerveza entre las enredaderas de una pared violeta.",
+    "detail": "La ilustración se reparte en dos paños. A la izquierda, dos espigas doradas enmarcan el nombre del bar. A la derecha, la cerveza cae desde una botella suspendida en el aire hasta la jarra del personaje. Los tallos verdes se repiten a ambos lados y unen las dos escenas.",
+    "question": "¿Cómo integrar el nombre de un bar en un mural?",
+    "advice": "Muéstranos el logotipo y cómo se ve el muro desde la entrada y las mesas. Incluye las repisas, los letreros y la iluminación que usas durante la atención. Así podemos reservar un espacio donde se lea bien el nombre y distribuir los detalles a su alrededor.",
+    "related": ["cafeteria", "olas"]
   },
   {
     "id": "olas",
     "order": 14,
     "category": "Interiores",
     "photo": "../assets/portfolio/12.webp",
-    "alt": "Olas en tonos turquesa y azul sobre el muro de un comedor"
+    "alt": "Olas en tonos turquesa y azul junto a las mesas de una terraza techada",
+    "title": "Olas turquesa",
+    "caption": "Olas pintadas en el muro de una terraza",
+    "service": "murales-corporativos",
+    "description": "Una ola turquesa recorre la zona de mesas de una terraza. Las curvas de la pintura acompañan el largo del muro y pasan por encima de los asientos.",
+    "detail": "Las líneas más oscuras aparecen sobre el respaldo de madera y suben hasta la cresta de la ola. Más adelante, el dibujo baja de altura y continúa al otro lado de una puerta. La parte superior del muro queda clara y recoge la luz que entra por la cubierta.",
+    "question": "¿Cómo se diseña un mural para verlo desde las mesas?",
+    "advice": "Una foto desde la primera mesa y otra desde el fondo muestran dos vistas muy distintas del mismo paño. Indica dónde quedan las zonas de paso y si las mesas cambian de posición. Podemos ajustar la altura de las figuras para que se vean desde ambos extremos.",
+    "related": ["local", "cafeteria"]
   }
 ]

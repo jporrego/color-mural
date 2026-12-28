@@ -27,6 +27,14 @@ export function trackContact(
   }
 
   if (typeof window.gtag === 'function') {
+    // A contact click is not a confirmed lead. Route only to GA4, without
+    // adding another Ads conversion or sending the contact URL or query.
+    window.gtag('event', 'contact_click', {
+      send_to: 'G-DPRRN2C238',
+      contact_method: method,
+      contact_location: location,
+      contact_path: window.location.pathname,
+    });
     window.gtag('event', 'conversion', {
       send_to: 'AW-1009360898/yIFVCIC4mugcEILApuED',
       contact_method: method,

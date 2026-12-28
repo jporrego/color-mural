@@ -1,0 +1,211 @@
+---
+import type { InferGetStaticPropsType } from 'astro';
+import Site from '../../layouts/Site.astro';
+import Photo from '../../components/Photo.astro';
+import Contact from '../../components/Contact.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import RelatedProjects from '../../components/RelatedProjects.astro';
+import QuoteLinks from '../../components/QuoteLinks.astro';
+import { portfolio, projectPath, selectProjects } from '../../data/portfolio';
+import { imagePath } from '../../data/portfolio-images';
+import { findService, servicePath } from '../../data/services';
+import visit from '../../assets/process/visit.webp';
+import outline from '../../assets/process/process2.webp';
+import painting from '../../assets/process/production.webp';
+import '../../styles/detail.css';
+
+export async function getStaticPaths() {
+  const all = await portfolio();
+  return all.map(({ id, data }) => ({
+    params: { slug: id },
+    props: {
+      id,
+      project: data,
+      related: selectProjects(all, data.related),
+      views: data.view
+        ? [{ id: data.view.mural.id, label: data.view.toMural }]
+        : all.flatMap((p) =>
+            p.data.view?.mural.id === id
+              ? [{ id: p.id, label: p.data.view.fromMural }]
+              : []
+          ),
+    },
+  }));
+}
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+const { id, project, related, views } = Astro.props;
+const muralId = project.view?.mural.id;
+const { photo, alt, caption, description } = project;
+const service = findService(project.service);
+const stages = [
+  {
+    src: visit,
+    alt: 'Muro blanco y árboles junto a la vereda antes de pintar',
+    caption: 'El muro antes de la intervención.',
+  },
+  {
+    src: outline,
+    alt: 'Muralistas trazan los contornos de las flores sobre el muro',
+    caption: 'Los primeros trazos fijan la escala.',
+  },
+  {
+    src: painting,
+    alt: 'Muralista en un andamio junto a las flores azules y rojas del muro',
+    caption: 'Las flores toman forma sobre el fondo verde.',
+  },
+];
+---
+
+<Site
+  title={caption + ' | Color Mural'}
+  description={description}
+  page={{
+    type: muralId ? 'WebPage' : 'VisualArtwork',
+    name: caption,
+    photo,
+    alt,
+    projectId: id,
+    artwork: muralId && projectPath(muralId),
+  }}
+>
+  <article class="wrap narrow detail">
+    <Breadcrumbs
+      current={project.title}
+      parent={{ label: service.title, href: servicePath(service.slug) }}
+    />
+    <div class="columns story">
+      <figure>
+        <a
+          href={imagePath(id)}
+          aria-label={'Ampliar fotografía de ' + project.title}
+        >
+          <Photo
+            src={photo}
+            alt={alt}
+            sizes="(min-width:72rem) 576px, (min-width:50rem) calc(56.25vw - 72px), (min-width:48rem) calc(100vw - 80px), calc(100vw - 48px)"
+            widths={[400, 640, 960, 1280, 1920]}
+            priority
+          />
+        </a>
+        <figcaption>
+          <span>
+            {project.category} · {project.title}
+          </span>
+          <a href={imagePath(id)}>
+            Ampliar foto <span aria-hidden="true">↗</span>
+          </a>
+        </figcaption>
+      </figure>
+      <div class="prose">
+        <h1>{caption}</h1>
+        <p class="intro">{description}</p>
+        <p>{project.detail}</p>
+        {views.map((view) => (
+          <p>
+            <a href={projectPath(view.id)}>
+              {view.label} <span aria-hidden="true">↗</span>
+            </a>
+          </p>
+        ))}
+        <p>
+          <a href={servicePath(service.slug)}>
+            {service.title} <span aria-hidden="true">↗</span>
+          </a>
+        </p>
+      </div>
+    </div>
+    {id === 'flores' && (
+      <section class="making prose">
+        <h2>Del primer trazo al color</h2>
+        <div class="sequence">
+          {stages.map((stage) => (
+            <figure>
+              <Photo
+                src={stage.src}
+                alt={stage.alt}
+                widths={[400, 640, 960]}
+                sizes="(min-width:72rem) 346px, (min-width:48rem) calc((100vw - 112px) / 3), calc(100vw - 48px)"
+              />
+              <figcaption>{stage.caption}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
+    )}
+    <section class="panel prose">
+      <h2>{project.question}</h2>
+      <p>{project.advice}</p>
+      <QuoteLinks />
+    </section>
+    <RelatedProjects
+      projects={related}
+      heading="Sigue explorando los murales"
+    />
+    <a class="return" href="/#proyectos">
+      ← Volver a la galería
+    </a>
+  </article>
+  <Contact />
+</Site>
+<style>
+  .story.columns {
+    margin-top: 0;
+  }
+  .story h1 {
+    font-size: clamp(2rem, 3.85vw, 3.5rem);
+    line-height: 1.08;
+  }
+  .story .intro {
+    color: #fff;
+    font-weight: 500;
+  }
+  figcaption {
+    font-size: 0.875rem;
+    color: #fffc;
+    margin-top: 0.75rem;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  figcaption a,
+  .return {
+    color: #afc4ff;
+  }
+  figcaption a:hover,
+  .return:hover {
+    text-decoration: underline;
+  }
+  figure > a {
+    display: block;
+    cursor: zoom-in;
+  }
+  .return {
+    display: inline-block;
+    margin-top: 2.5rem;
+  }
+  .making {
+    margin-bottom: 3.5rem;
+  }
+  .sequence {
+    display: grid;
+    gap: 1rem;
+    margin-top: 1.5rem;
+  }
+  .sequence :global(img) {
+    aspect-ratio: 4/3;
+    object-fit: cover;
+    width: 100%;
+    border-radius: 0.6rem;
+  }
+  @media (min-width: 48rem) {
+    .sequence {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 50rem) {
+    .detail .story.columns {
+      grid-template-columns: minmax(0, 9fr) minmax(0, 7fr);
+    }
+  }
+</style>

@@ -1,6 +1,10 @@
 ---
 import { links, studio } from '../data/studio';
 import Icon from './Icon.astro';
+interface Props {
+  hasContact: boolean;
+}
+const contact = Astro.props.hasContact ? '#contacto' : '/#contacto';
 const base = Astro.url.pathname === '/' ? '' : '/';
 ---
 
@@ -35,11 +39,11 @@ const base = Astro.url.pathname === '/' ? '' : '/';
     </div>
     <nav aria-label="Principal">
       {links.map(([id, label]) => (
-        <a href={base + '#' + id}>{label}</a>
+        <a href={id === 'contacto' ? contact : base + '#' + id}>{label}</a>
       ))}
     </nav>
-    <a class="cta" href={base + '#contacto'}>
-      Agenda tu proyecto
+    <a class="cta" href={contact}>
+      Cotiza tu mural
     </a>
     <button
       class="icon-button"
@@ -60,17 +64,17 @@ const base = Astro.url.pathname === '/' ? '' : '/';
   </form>
   <nav aria-label="Menú móvil">
     {links.map(([id, label]) => (
-      <a href={base + '#' + id}>{label}</a>
+      <a href={id === 'contacto' ? contact : base + '#' + id}>{label}</a>
     ))}
   </nav>
-  <a class="cta" href={base + '#contacto'}>
-    Agenda tu proyecto
+  <a class="cta" href={contact}>
+    Cotiza tu mural
   </a>
 </dialog>
 <noscript>
   <nav class="fallback" aria-label="Secciones">
     {links.map(([id, label]) => (
-      <a href={base + '#' + id}>{label}</a>
+      <a href={id === 'contacto' ? contact : base + '#' + id}>{label}</a>
     ))}
   </nav>
 </noscript>

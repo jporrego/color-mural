@@ -1,0 +1,63 @@
+---
+interface Props {
+  current: string;
+  parent?: { label: string; href: string };
+}
+const { current, parent } = Astro.props;
+const trail = [
+  { label: 'Inicio', href: '/' },
+  ...(parent ? [parent] : []),
+  { label: current, href: Astro.url.pathname },
+];
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: trail.map(({ label, href }, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: label,
+    item: new URL(href, Astro.site),
+  })),
+};
+---
+
+<nav aria-label="Ruta de navegación">
+  <ol>
+    {trail.map(({ label, href }, i) => (
+      <li>
+        {i === trail.length - 1 ? (
+          <span aria-current="page">{label}</span>
+        ) : (
+          <a href={href}>{label}</a>
+        )}
+      </li>
+    ))}
+  </ol>
+</nav>
+<script
+  type="application/ld+json"
+  is:inline
+  set:html={JSON.stringify(schema).replace(/</g, '\\u003c')}
+/>
+<style>
+  ol {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+    color: #fffc;
+    margin-bottom: 2rem;
+  }
+  li + li::before {
+    content: '/';
+    color: #999;
+    margin-inline-end: 0.5rem;
+  }
+  a {
+    color: #afc4ff;
+  }
+  a:hover {
+    text-decoration: underline;
+  }
+</style>
